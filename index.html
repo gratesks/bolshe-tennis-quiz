@@ -15,9 +15,9 @@ button:disabled{opacity:.6;cursor:progress}
 svg{width:24px;height:24px;flex-shrink:0}
 main{width:min(100vw,600px);background:var(--lime);padding:var(--top) 0 var(--bottom);position:relative}
 main[data-mode=result]{background:var(--result);color:var(--result-text,var(--black))}
-#home{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vh,48px)}
-.cover{position:relative;width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 102px)*.8));min-width:min(100%,300px);margin:0 auto}
-#replay{position:absolute;left:37.5%;top:31.5%;width:45%;height:36%;border-radius:50%;color:var(--black)}
+#home{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vw,28px)}
+.cover{position:relative;width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 110px)*1080/930));min-width:min(100%,300px);margin:0 auto}
+#replay{position:absolute;left:37.5%;top:45.7%;width:45%;aspect-ratio:1;border-radius:50%;color:var(--black)}
 canvas,#card{width:100%;display:block}
 .cta{margin:0 4.8%;background:var(--black);height:clamp(60px,8vh,78px);font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;color:var(--lime);border-radius:8px;gap:12px}
 .cta svg{width:27px;height:27px}
@@ -107,8 +107,8 @@ main{min-height:var(--h)}
 <symbol id="returnIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main id="stage" data-mode="home">
-<section id="home"><div class="cover"><div id="hero" role="img" aria-label="Кто ты в теннисе? 12 вопросов о тебе. 16 теннисных типажей. Теннис знать необязательно."></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
-<section id="quiz" hidden><header><span><b class="speed"></b>ТЕСТ НА ХАРАКТЕР</span><strong>12 × 16</strong></header>
+<section id="home"><div class="cover"><div id="hero" role="img" aria-label="Тест на характер. Кто ты в теннисе?"></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
+<section id="quiz" hidden><header><span><b class="speed"></b>ТЕСТ НА ХАРАКТЕР</span></header>
 <div class="progress" aria-hidden="true"></div>
 <div class="qcontent">
 <div class="counter"></div>
@@ -248,7 +248,7 @@ function poster(id,cover=false,user="",handle="",layers=null){
  const index=Object.keys(players).indexOf(id);
  const [name,title,story,line]=players[id];
  const [bg,ink]=paletteFor(id);
- const cv=document.createElement('canvas');cv.width=1080;cv.height=cover?1350:1920;
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=cover?930:1920;
  const c=cv.getContext('2d',{alpha:false,willReadFrequently:true});
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
  function dot(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill()}
@@ -262,7 +262,10 @@ function poster(id,cover=false,user="",handle="",layers=null){
  for(let i=0;i<3;i++)rect(52+i*12,43+12*i,50-i*12,6,ink);
  dot(113,58,21,ink);
  type(cover?'ТЕСТ НА ХАРАКТЕР':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
- if(!cover&&user){c.textAlign='right';type(user,1026,72,36,350,textColor,'bold',-.025);c.textAlign='left'}else type(cover?'12 × 16':num+' / 16',875,72,37,155,textColor,'bold',-.035,1);
+ if(!cover){
+  if(user){c.textAlign='right';type(user,1026,72,36,350,textColor,'bold',-.025);c.textAlign='left'}
+  else type(num+' / 16',875,72,37,155,textColor,'bold',-.035,1);
+ }
  rect(52,104,976,4,textColor);
  const [first,last]=cover?['КТО ТЫ','В ТЕННИСЕ?']:name.toUpperCase().split(' ');
  type(first,46,201,101,980,textColor,'900',-.035);
@@ -316,11 +319,7 @@ function block(text,base,limit,size,width,weight='bold',space=-.035,leading=1.06
   }
   lines.forEach((s,i)=>type(s,49,base+(i-(center?(lines.length-1)/2:0))*size*leading,size,width,textColor,weight,space));
  }
- if(cover){
-  block('12 вопросов о тебе. 16 теннисных типажей.',1096,2,74,962,'bold',-.042,1.01,true);
-  rect(52,1232,976,4,textColor);
-  type('Теннис знать необязательно.',52,1304,44,976,ink,'italic bold',-.035);
- }else{
+ if(!cover){
   block(title,1090,3,72,970,'bold',-.042,1.01,true);
   rect(52,1216,976,4,textColor);
   block(story,1294,7,48,972,'500',-.025,1.12);
