@@ -259,12 +259,19 @@ function poster(id,cover=false,user="",handle="",layers=null,portrait=null){
  const textColor=bg==='#6F33B0'?ink:'#13151a';
  rect(0,0,1080,cv.height,bg);
  const num=('0'+(index+1)).slice(-2);
- if(cover){
-  const logo=document.querySelector('#quizLogo');
-  if(logo.complete&&logo.naturalWidth)c.drawImage(logo,52,32,72,72*logo.naturalHeight/logo.naturalWidth);
- }else{
-  for(let i=0;i<3;i++)rect(52+i*12,43+12*i,50-i*12,6,ink);
-  dot(113,58,21,ink);
+ const logo=document.querySelector('#quizLogo');
+ if(logo.complete&&logo.naturalWidth){
+  if(cover||bg==='#E2FC3C'){
+   c.drawImage(logo,52,32,72,72*logo.naturalHeight/logo.naturalWidth);
+  }else{
+   const mark=document.createElement('canvas');
+   mark.width=logo.naturalWidth;mark.height=logo.naturalHeight;
+   const mask=mark.getContext('2d');
+   mask.drawImage(logo,0,0);
+   mask.globalCompositeOperation='source-in';
+   mask.fillStyle=ink;mask.fillRect(0,0,mark.width,mark.height);
+   c.drawImage(mark,52,32,72,72*mark.height/mark.width);
+  }
  }
  type(cover?'ТЕСТ НА ХАРАКТЕР':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
  if(!cover){
@@ -350,7 +357,7 @@ function loadPortrait(id){
  return portraitCache.get(id);
 }
 async function paintResult(id,user,handle){
- const [portrait]=await Promise.all([loadPortrait(id),document.fonts.ready]);
+ const [portrait]=await Promise.all([loadPortrait(id),document.fonts.ready,logoReady]);
  const c=poster(id,false,user,handle,null,portrait);
  const bytes=atob(c.toDataURL('image/jpeg',.955).split(',')[1]);const view=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)view[i]=bytes.charCodeAt(i);return new Blob([view],{type:'image/jpeg'});
 }
@@ -412,7 +419,8 @@ function setupServe(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)stop()});
  return serve;
 }
-const coverReady=document.querySelector('#quizLogo').decode().catch(()=>{}).then(setupServe);
+const logoReady=document.querySelector('#quizLogo').decode().catch(()=>{});
+const coverReady=logoReady.then(setupServe);
 function serve(){coverReady.then(play=>play());}
 
 
