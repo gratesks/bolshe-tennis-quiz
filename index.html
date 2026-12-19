@@ -399,6 +399,7 @@ function setupServe(){
  return serve;
 }
 const coverReady=document.querySelector('#quizLogo').decode().catch(()=>{}).then(setupServe);
+function serve(){coverReady.then(play=>play());}
 
 
 </script><script>'use strict';
@@ -549,7 +550,7 @@ async function doAction(which){
   else message('Не удалось открыть отправку. Сохрани карточку и прикрепи её в чате.');
  }finally{button.disabled=false;busy=false}
 }
-coverReady.then(serve=>serve());
+serve();
 $('#start').onclick=()=>{tick();route='';showQuestion()};
 $('#back').onclick=back;
 $('#restart').onclick=()=>{
