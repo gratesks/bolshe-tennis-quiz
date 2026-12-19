@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d3ff40"><title>Кто ты в теннисе? — БОЛЬШЕ!</title>
+<meta name="description" content="12 вопросов о твоём характере. Узнай свой теннисный типаж и поделись карточкой с друзьями.">
+<style>:root{--lime:#d3ff40;--blue:#2338db;--black:#13151a;--h:var(--tg-viewport-stable-height,100dvh);--top:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bottom:max(16px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,html{margin:0;color:var(--black);font:16px/1.26 Arial,Helvetica,sans-serif}
+body{min-height:var(--h);display:grid;place-items:center;background:var(--blue) radial-gradient(#141636 1.2px,transparent 1.4px) 0 0/6px 6px}
+button{color:inherit;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:bold;border:0;background:none;padding:0;transition:background .16s,transform .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button:disabled{opacity:.6;cursor:progress}
+svg{width:24px;height:24px;flex-shrink:0}
+main{width:min(100vw,600px);background:var(--lime);padding:var(--top) 0 var(--bottom);position:relative}
+main[data-mode=result]{background:var(--result)}
+#home{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vh,48px)}
+#hero{width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 102px)*.8));min-width:min(100%,300px);margin:0 auto}
+canvas,#card{width:100%;display:block}
+.cta{margin:0 4.8%;background:var(--black);height:clamp(60px,8vh,78px);font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;color:var(--lime);border-radius:8px;gap:12px}
+.cta svg{width:27px;height:27px}
+#quiz{padding:18px 5% 0}
+header,header span,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:34px;border-bottom:2px solid;font-weight:800;font-size:15px;letter-spacing:-.035em;padding-bottom:12px}
+header span{gap:9px}
+.speed{display:inline-block;position:relative;height:16px;width:16px;background:var(--blue);border-radius:50%;margin-left:16px}
+.speed:before{content:'';position:absolute;left:-15px;top:3px;width:18px;height:2px;background:var(--blue);box-shadow:4px 4px var(--blue),8px 8px var(--blue)}
+.progress{display:flex;gap:4px;margin-top:18px}
+.progress i{height:7px;flex:1;background:#14151b2a}
+.progress i.played{background:var(--blue)}
+.counter{font-size:16px;font-weight:bold;color:var(--blue);margin:clamp(22px,5vh,48px) 0 14px}
+h2{font-size:clamp(26px,6.6vw,36px);line-height:1.04;letter-spacing:-.045em;outline:none;text-wrap:pretty;margin:0}
+.answers{display:grid;gap:10px;margin:clamp(24px,5vh,44px) 0 14px}
+.answer{border:2px solid var(--black);width:100%;text-align:left;justify-content:flex-start;border-radius:8px;padding:13px;font-size:clamp(17px,4.2vw,20px);letter-spacing:-.025em;font-weight:600;gap:14px;min-height:70px}
+.answer span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--lime);font-size:17px;font-weight:bold}
+.back{font-size:16px;min-height:44px;gap:2px}
+.flash{animation:appear .18s ease-out}
+@keyframes appear{from{transform:translateY(7px);opacity:.2}}
+.final{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#card{width:min(100%,max(270px,calc((var(--h) - var(--top) - var(--bottom) - 76px)*.5625)));margin:auto}
+.actions{padding:12px 0 0;width:90.4%;margin:0 auto;border-top:2px solid}
+.round{background:var(--black);width:clamp(44px,6vh,52px);aspect-ratio:1;border-radius:50%;color:var(--result)}
+#restart{font-size:16px;letter-spacing:-.025em;min-height:44px;gap:7px}
+#restart svg{width:19px}
+@media(min-width:601px){
+main{box-shadow:9px 9px var(--black);border:2px solid var(--black);width:min(570px,max(350px,calc((var(--h) - 160px)*.8)))}
+main[data-mode=quiz]{width:min(94vw,560px)}
+main[data-mode=result]{width:min(560px,max(320px,calc((var(--h) - 130px)*.5625)))}
+#quiz{padding-top:24px}
+}
+@media(max-width:600px){
+body{background:var(--lime)}
+main{min-height:var(--h)}
+#home,.final{min-height:calc(var(--h) - var(--top) - var(--bottom))}
+#hero{margin:0 auto}
+}
+@media(max-height:700px){.answer{padding:10px;min-height:56px}.answers{gap:8px;margin:22px 0 10px}.counter{margin:18px 0 12px}h2{font-size:25px}#home{gap:14px}}
+@media(hover:hover){.cta:hover,.answer:hover,.round:hover{background:var(--blue);color:white}.answer:hover{border-color:var(--blue)}.answer:hover span{background:var(--lime);color:var(--blue)}.back:hover,#restart:hover{opacity:.68}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sheet{border:none;background:#102e89;color:white;margin:auto auto 0;padding:0 16px max(16px,var(--bottom));width:min(100%,510px);max-width:100%;max-height:calc(var(--h) - var(--top));border-radius:24px 24px 0 0;box-shadow:0 -1px 0 #ffffff31;overflow:auto;overscroll-behavior:contain}
+#sheet[open]{display:flex;align-items:center;flex-direction:column;animation:open .24s ease-out}
+@keyframes open{from{transform:translateY(100%)}}
+#sheet::backdrop{background:#01092bd4}
+#sheet form{width:100%}
+.grip{width:100%;height:32px;touch-action:none}
+.grip:after{content:'';background:#ffffff54;width:40px;height:5px;border-radius:20px}
+#preview{width:min(78%,calc((var(--h) - var(--top) - var(--bottom) - 196px)*.5625));min-width:100px;border-radius:20px;box-shadow:0 1px 0 1px #ffffff1a;margin-bottom:8px}
+.send{width:100%;border-radius:40px;min-height:56px;font-size:18px;background:#ffffff20;margin-top:10px;gap:8px;letter-spacing:-.02em}
+.send svg{width:22px}
+#chat{background:white;color:#1346b4}
+#toast,#notice{display:none;font-size:15px;text-align:center;padding:11px 16px;background:#071336f5;border-radius:16px;max-width:min(90vw,450px)}
+#toast:not(:empty),#notice:not(:empty){display:block;position:fixed;bottom:calc(95px + var(--bottom));left:50%;transform:translateX(-50%);width:max-content}
+#notice:not(:empty){bottom:calc(140px + var(--bottom))}
+
+
+</style>
+<script>if(/tgWebApp(Data|Platform|Version)=/.test(location.hash+location.search))document.write('<script src="https://telegram.org/js/telegram-web-app.js?65"><\/script>')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 10.1 14 3.4a.85.85 0 0 0-1.42.64v3.08C5.7 7.72 2.4 11.25 1.7 19a.72.72 0 0 0 1.3.48c2.4-3.4 5.2-5.22 9.58-5.22v3.2c0 .78.85 1.14 1.43.64l7.69-6.64a.9.9 0 0 0 0-1.36Z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2.1 10.3C7.6 8 15 4.9 20.1 3c1.4-.5 2 .3 1.7 2l-3.1 15c-.21 1.13-1.04 1.37-2.02.74l-6.24-4.61c-.83-.64-.68-1.16-.06-1.76L17 7.9c.4-.45.07-.66-.47-.32l-8.56 5.5c-.56.36-1.01.42-1.75.23L2.08 12c-1.41-.42-1.39-1.13.02-1.7Z"/></symbol>
+<symbol id="ballIcon" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.85" fill="none"><circle cx="12" cy="12" r="10"/><path d="M2 12Q11 12 12 2M12 22Q13 12 22 12"/></g></symbol>
+<symbol id="returnIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<main id="stage" data-mode="home">
+<section id="home"><div id="hero" role="img" aria-label="Кто ты в теннисе? 12 вопросов о тебе. 16 теннисных типажей. Теннис знать необязательно."></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
+<section id="quiz" hidden><header><span><b class="speed"></b>ТЕСТ НА ХАРАКТЕР</span><strong>12 × 16</strong></header>
+<div class="progress"></div>
+<div class="qcontent">
+<div class="counter"></div>
+<h2 tabindex="-1"></h2><div class="answers"></div>
+<button class="back" id="back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>Назад</button></div>
+</section>
+<section id="result" hidden>
+<div class="final"><img id="card" alt="Карточка результата">
+<div class="actions">
+<button class="round" id="download" aria-label="Сохранить" title="Сохранить"><svg><use href="#saveIcon"/></svg></button>
+<button id="restart"><svg><use href="#returnIcon"/></svg>Пройти ещё раз</button>
+<button class="round" id="share" aria-label="Поделиться" title="Поделиться"><svg><use href="#shareIcon"/></svg></button>
+</div></div></section>
+</main>
+<dialog id="sheet" aria-label="Поделиться результатом"><form method="dialog"><button class="grip" aria-label="Закрыть"></button></form>
+<img id="preview" alt="Предпросмотр карточки">
+<button class="send" id="chat"><svg><use href="#plane"/></svg>В чат</button>
+<button class="send" id="save"><svg><use href="#saveIcon"/></svg>Сохранить</button>
+<div id="notice" role="status"></div>
+</dialog><div id="toast" role="status"></div>
+
+<script>'use strict';
+// В каждой строке четыре буквы — ключи игроков. Первая даёт бонус.
+const players = {
+ m: ['Даниил Медведев','Интеллектуал с очень специфическим чувством юмора','Ты замечаешь дыру в чужой логике раньше, чем человек заканчивает фразу. А потом выдаёшь комментарий, после которого половина компании смеётся, а вторая уточняет, серьёзно ли ты сейчас.','Я просто уточняю. Уже в третий раз.'],
+ r: ['Андрей Рублёв','Человек, который всё принимает близко к сердцу','Можно выиграть весь матч и по дороге домой ругать себя за один мяч. Зато, когда у друга что-то не получается, ты находишь для него именно те слова, которых обычно не хватает тебе.','Да я уже забыл. А вот в том моменте…'],
+ a: ['Карлос Алькарас','Душа компании','Ты зовёшь двух друзей на кофе, а к вечеру за столом уже восемь человек. И каким-то образом все успели познакомиться, придумать общий чат и договориться на следующие выходные.','А давайте ещё позовём ребят?'],
+ s: ['Янник Синнер','Тихий отличник','Пока в чате обсуждают, насколько сложное задание, у тебя уже готов черновик. Со стороны кажется, что тебе всё даётся легко. Просто никто не видел, сколько раз ты это повторял.','Да я понемногу каждый день.'],
+ b: ['Арина Соболенко','Главная героиня','Если у тебя хорошая новость, о ней скоро узнает весь столик и два соседних. Ты умеешь праздновать без оглядки и так же открыто показываешь, когда что-то пошло не по плану.','Подождите, я хочу это красиво сделать.'],
+ i: ['Мирра Андреева','Талантливая младшая сестра, которой всё сходит с рук','Ты можешь прийти без подготовки, задать один обезоруживающий вопрос и внезапно обыграть всех. Тебе бы предъявить претензии, но ты уже смеёшься, и остальные тоже.','А что, так тоже можно было?'],
+ n: ['Новак Джокович','Человек, придумавший правила собственной жизни','Ты охотно выслушаешь десять советов, а потом выберешь одиннадцатый вариант. У тебя есть свои ритуалы, свой темп и поразительная стойкость к фразе «ну все же так делают».','Мне так удобнее. Да, я проверял.'],
+ z: ['Александр Зверев','Амбициозный перфекционист','Все уже поздравляют тебя с результатом, а ты точно знаешь, в каком месте можно было прибавить. Файл «финал» у тебя в папке обычно открывает целую серию.','Ещё разок. Там почти идеально.'],
+ u: ['Александр Бублик','Главный противник серьёзного отношения к жизни','Как только кто-то предлагает вести таблицу результатов дружеского турнира, ты предлагаешь играть левой рукой. Особенно если турнир уже выигрываешь. Удовольствие от игры для тебя тоже считается.','А давайте теперь левой?'],
+ h: ['Бен Шелтон','Человек, которому всегда мало приключений','Ты успеваешь сказать «я в деле» раньше, чем узнаёшь, куда ехать и зачем нужен фонарик. Если потом придётся выбираться на перекладных, у истории хотя бы будет хороший финал.','Беру. А куда мы едем?'],
+ k: ['Каспер Рууд','Тот самый адекватный друг','Пока двое спорят, кто виноват, ты находишь запасные ключи и вызываешь такси. С тобой легко договариваться. А ещё ты из тех редких людей, кто действительно пишет, когда доехал.','Так, все на месте? Поехали.'],
+ w: ['Ига Швёнтек','Человек с планом на любой случай жизни','В твоих заметках лежит маршрут поездки, запасной маршрут и кофейня на случай дождя. Друзья могут сколько угодно шутить про таблицы, но в аэропорту идут за тобой.','Секунду, я скину ссылку на таблицу.'],
+ p: ['Жасмин Паолини','Специалист по хорошему настроению','Ты сразу замечаешь, когда кто-то за столом притих, и знаешь, как вернуть его в разговор. Иногда для этого хватает одной вашей старой шутки и взгляда через весь стол.','Ну всё, идём за мороженым.'],
+ o: ['Наоми Осака','Интроверт с богатым внутренним миром','На вопрос «о чём думаешь?» проще ответить «да так». Иначе придётся объяснять сюжет целого фильма, который ты успеваешь придумать за три остановки. Самые близкие получают режиссёрскую версию.','Я с вами. Просто пока в наушниках.'],
+ g: ['Коко Гауфф','Самостоятельная и рассудительная подруга','К тебе приходят с вопросом «что мне делать?», а уходят с пониманием, чего сами хотят. Ты умеешь отделять факты от паники и спокойно говорить «мне это не подходит».','Погоди. А тебе чего хочется?'],
+ e: ['Елена Рыбакина','Снаружи абсолютное спокойствие, внутри — свои амбиции','По твоему лицу трудно понять, играешь ты первый круг или финал. Пока остальные пытаются угадать, волнуешься ли ты, у тебя в голове уже стоит следующая цель.','Радуюсь. Это я сейчас и радуюсь.']
+};
+const questions = [
+ ['«Надо как-нибудь собраться», — пишут в чате. Что от тебя прилетит следом?',
+  ['«Пятница, семь. Кидаю бронь»','wksg'],
+  ['«У меня дома! Кого ещё зовём?»','apbh'],
+  ['«Как-нибудь мне удобно. Давайте где-нибудь»','muin'],
+  ['Реакция ❤️. Дальше слежу за перепиской','orez']],
+ ['До отправления поезда три минуты. Вы с друзьями только вбегаете на вокзал. Что ты делаешь?',
+  ['Мчусь на перрон. Где наш вагон, узнаю по пути','habi'],
+  ['На ходу распределяю, кто что тащит','kgwn'],
+  ['Сверяюсь с табло. Не хватало ещё бежать не туда','sezr'],
+  ['Задыхаясь, озвучиваю происходящее как спортивный комментатор','upmo']],
+ ['На встрече коллега выдаёт твою идею за свою. Все в восторге. Твоя реакция?',
+  ['«Как приятно слышать свою идею в таком исполнении»','mbuh'],
+  ['Покажу первый набросок и расскажу, как появилась идея','gnwz'],
+  ['Промолчу, а вечером раз двадцать прокручу разговор в голове','rosp'],
+  ['Дождусь конца встречи и поговорю с человеком один на один','ekai']],
+ ['«Мы же просто развлекаемся!» — напоминают тебе за настолкой. А ты?',
+  ['В третий раз зачитываю пункт 4.2 правил','zwmk'],
+  ['Предлагаю сыграть на желание. Теперь точно веселее','huba'],
+  ['Киваю. И запоминаю, кто сейчас на сколько очков впереди','neso'],
+  ['Тоже так думаю. Но почему-то обидно, что проигрываю','ripg']],
+ ['«Я всё испортил», — пишет друг и пропадает. Что ты ему отправишь?',
+  ['«Тебе нужен совет или просто выговориться?»','gokr'],
+  ['«Я у подъезда. Выходи, пройдёмся»','apsh'],
+  ['«Так, по порядку. Что конкретно случилось?»','wnze'],
+  ['«Смотря что. У меня есть лопата»','uimb']],
+ ['Что у тебя в заметках телефона?',
+  ['Список дел. У выполненных стоят галочки','swzk'],
+  ['Фраза из сна, идея для фильма и ещё кое-что очень личное','orum'],
+  ['Места, куда надо съездить, и люди, которых надо туда затащить','bhap'],
+  ['Пара целей на год, о которых пока никто не знает','engi']],
+ ['На вечеринке включают караоке. Где тебя искать через полчаса?',
+  ['В центре зала. Сейчас будет припев, снимайте','bhaz'],
+  ['Пою дуэтом с тем, кто стеснялся выйти один','pwkr'],
+  ['С невозмутимым лицом читаю рэп под чужой минус','iumn'],
+  ['На кухне. У нас тут разговор интереснее концерта','soge']],
+ ['Тебе показывают, как «правильно» делать то, что у тебя и так получается. Что дальше?',
+  ['Проверю оба способа и сравню результат','zswg'],
+  ['Поблагодарю и продолжу по-своему','neko'],
+  ['Теперь даже не помню, куда девать руки','prha'],
+  ['Попробую третий способ. Чисто из интереса','ibum']],
+ ['Завтра первый день отпуска. Чемодан собран, а рейс отменили. Твой ход?',
+  ['Открываю карту вылетов. Где ещё тепло?','hbiu'],
+  ['Уже подаю заявку на возврат и смотрю новые даты','gwsz'],
+  ['Разбирать чемодан сегодня точно не буду. Закажу еду и погрущу','oren'],
+  ['Зову друзей на курорт «Всё включено». Адрес у них есть','pamk']],
+ ['Спор закончился вчера, а идеальный ответ пришёл в голову только сейчас. Что с ним делать?',
+  ['Отправить. У спора нет срока давности','nmzb'],
+  ['Оставить для следующего воображаемого спора в душе','rows'],
+  ['Рассказать друзьям. Хоть кто-то оценит','iuha'],
+  ['Удалить из черновиков. Мы уже помирились','kpge']],
+ ['Какой комплимент тебе особенно приятно услышать?',
+  ['«Как тебе вообще такое в голову пришло?»','minu'],
+  ['«С тобой даже очередь в поликлинике была бы весёлой»','apbh'],
+  ['«Я знаю, сколько сил тебе это стоило»','zser'],
+  ['«С тобой я могу сказать всё как есть»','kgow']],
+ ['Последний мяч — и ты выигрываешь любительский турнир по теннису. Что попадает на видео?',
+  ['Ракетка летит на корт, я бегу обнимать своих','barp'],
+  ['Короткий кивок. Улыбку видно только на повторе','eson'],
+  ['Даю интервью. Вместо микрофона у меня банан','uihm'],
+  ['Я уже у сетки и говорю сопернику, какой мяч он круто вытащил','wkgz']]
+];
+
+// Ответы кодируются индексами 0–3. При равенстве выше число точных
+// попаданий, затем совпадения в порядке вопросов о ценностях и поведении.
+const order = [11,8,4,3,5,7,10,6,9,2,1,12];
+function score(path){
+ if(!/^[0-3]{12}$/.test(path)) throw Error('Нужно ровно 12 ответов');
+ const table=Object.fromEntries(Object.keys(players).map(id=>[id,{id,points:0,exact:0,priority:0}]));
+ for(const no of order){
+  const ids=questions[no-1][1+Number(path[no-1])][1];
+  for(const row of Object.values(table)){
+   const value=ids[0]===row.id?3:ids.includes(row.id)?2:0;
+   row.points+=value;
+   row.exact+=Number(value===3);
+   row.priority=row.priority*4+value;
+  }
+ }
+ return Object.values(table).sort((a,b)=>b.points-a.points||b.exact-a.exact||b.priority-a.priority||a.id.localeCompare(b.id));
+}
+function winner(path){return score(path)[0].id}
+if(typeof module!=='undefined') module.exports={players,questions,winner,score,order};
+
+
+
+</script><script>function paletteFor(id){
+ const palettes=[
+ ['#d3ff40','#2338db'],['#ff653a','#671030'],['#ffcf31','#1144db'],['#bedcff','#142d8e'],
+ ['#ff9bde','#a11335'],['#c2ffdd','#722aea'],['#e3ff51','#00664d'],['#e2cbff','#4020c3'],
+ ['#ffb246','#891e9b'],['#bafa53','#004ca9'],['#ffd495','#a23518'],['#f5b5e9','#5126a0'],
+ ['#ffdf39','#e33220'],['#e4cbff','#582483'],['#a8f4dc','#045a57'],['#bde6fa','#223f8b']];
+ return palettes[Object.keys(players).indexOf(id)];
+}
+// Общий макет для офлайн-версии и экспорта. 1080 × 1350.
+function poster(id,cover=false,user="",handle=""){
+ const index=Object.keys(players).indexOf(id);
+ const [name,title,story,line]=players[id];
+ const [bg,ink]=paletteFor(id);
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=cover?1350:1920;
+ const c=cv.getContext('2d',{alpha:false,willReadFrequently:true});
+ function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
+ function dot(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill()}
+ function type(text,x,y,size,max,color,bold='bold',space=-.045,stretch=0){
+  c.save();c.fillStyle=color;c.font=bold+' '+size+'px Arial, sans-serif';c.letterSpacing=size*space+'px';
+  c.translate(x,y);let w=c.measureText(text).width;c.scale(stretch?max/w:Math.min(1,max/w),1);c.fillText(text,0,0);c.restore();
+ }
+ const black='#13151a';
+ rect(0,0,1080,cv.height,bg);
+ const num=('0'+(index+1)).slice(-2);
+ for(let i=0;i<3;i++)rect(52+i*12,43+12*i,50-i*12,6,ink);
+ dot(113,58,21,ink);
+ type(cover?'ТЕСТ НА ХАРАКТЕР':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,black,'bold',-.02);
+ if(!cover&&user){c.textAlign='right';type(user,1026,72,36,350,black,'bold',-.025);c.textAlign='left'}else type(cover?'12 × 16':num+' / 16',875,72,37,155,black,'bold',-.035,1);
+ rect(52,104,976,4,black);
+ const [first,last]=cover?['КТО ТЫ','В ТЕННИСЕ?']:name.toUpperCase().split(' ');
+ type(first,46,201,101,980,black,'900',-.035);
+ type(last,42,365,181,982,black,'900',-.035,1);
+ c.save();c.beginPath();c.rect(0,410,1080,520);c.clip();rect(0,410,1080,520,ink);
+ c.save();c.translate(520,675);c.rotate(-.31+(index%4)*.053);
+ for(let i=-1;i<=1;i++)rect(-880,177*i,1760,6,bg);
+ rect(-374,-520,7,1040,bg);rect(383,-520,7,1040,bg);
+ rect(462,-520,7,1040,bg);c.restore();
+ // Траектория и полутоновая печать на сферической поверхности.
+ let seed=127+index;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ const x0=550+Math.cos(index*1.7)*99,y0=667,R=239;
+ c.save();c.translate(x0,y0);c.rotate(-0.25);
+ for(let i=0;i<40;i++){let y=rand()*385-195;rect(-255-rand()*600,y,240+rand()*200,rand()*6+.8,bg)}
+ c.restore();
+ dot(x0+10,y0+12,R+5,black);dot(x0,y0,R+3,bg);
+ c.save();c.translate(x0,y0);c.rotate(.42+index*.71);
+ c.beginPath();c.arc(0,0,R,0,Math.PI*2);c.clip();
+ for(let j=-38;j<=38;j++)for(let i=-38;i<=38;i++){
+  const x=(i+.5*(j%2))*7,y=j*7,a=x/R,b=y/R,z=Math.sqrt(1-a*a-b*b);
+  if(!Number.isFinite(z))continue;
+  const seam=Math.abs(Math.abs(a+.15*z)-(.465+.63*b*b));
+  const A=.42+index*.71;
+  let l=(a*Math.cos(A)-b*Math.sin(A))*.48+(b*Math.cos(A)+a*Math.sin(A))*.68-.53*z;
+  const shade=Math.min(1,Math.max(0,.39+l*.77+.40*(1-z)+rand()*.19));
+  const radius=seam<.049?0:seam<.073?3.7:Math.max(.15,shade*4.8);
+  if(radius)dot(x,y,radius,ink);
+ }
+ c.restore();c.restore();
+function block(text,base,limit,size,width,weight='bold',space=-.035,leading=1.06,center=false){
+  let lines=[];
+  for(;size>=25;size--){
+   c.font=weight+' '+size+'px Arial, sans-serif';c.letterSpacing=size*space+'px';lines=[''];
+   for(const w of text.replace(/(^| )(с|в|к|на|по|о|и|а|за|но|не|у|из|от|ты|для) /gi,'$1$2\u00a0').split(' ')){
+    let trial=(lines.at(-1)+' '+w).trim();
+    if(lines.at(-1)&&c.measureText(trial).width>width)lines.push(w);else lines[lines.length-1]=trial
+   }
+   if(lines.length<=limit)break;
+  }
+  lines.forEach((s,i)=>type(s,49,base+(i-(center?(lines.length-1)/2:0))*size*leading,size,width,black,weight,space));
+ }
+ if(cover){
+  block('12 вопросов о тебе. 16 теннисных типажей.',1096,2,74,962,'bold',-.042,1.01,true);
+  rect(52,1232,976,4,black);
+  type('Теннис знать необязательно.',52,1304,44,976,ink,'italic bold',-.035);
+ }else{
+  block(title,1090,3,72,970,'bold',-.042,1.01,true);
+  rect(52,1216,976,4,black);
+  block(story,1294,7,48,972,'500',-.025,1.12);
+  rect(52,1676,976,4,black);
+  type(line,52,1750,46,976,ink,'italic bold',-.035);
+  type('БОЛЬШЕ!',52,1870,55,360,black,'900',-.05);
+  c.textAlign='right';type(handle||'@BolsheTennisQuizBot',1028,1867,40,630,black,'bold',-.025);
+ }
+ return cv;
+}
+async function paintResult(id,user,handle){
+ await document.fonts.ready;
+ const c=poster(id,false,user,handle);
+ const bytes=atob(c.toDataURL('image/jpeg',.955).split(',')[1]);const view=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)view[i]=bytes.charCodeAt(i);return new Blob([view],{type:'image/jpeg'});
+}
+document.querySelector('#hero').append(poster('m',true));
+
+
+</script><script>'use strict';
+const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp;
+const sheet=$('#sheet'),stage=$('#stage');
+const atLeast=v=>Boolean(tg?.isVersionAtLeast?.(v));
+const inTG=Boolean(tg?.initData), native=inTG&&atLeast('8.0');
+let route='',result=null,busy=false,timer,bot='BolsheTennisQuizBot',step='home',startY=null;
+if(tg){
+ tg.ready();tg.expand();
+ if(atLeast('6.1')){tg.setHeaderColor('#d3ff40');tg.setBackgroundColor('#d3ff40');tg.BackButton.onClick(back)}
+ if(atLeast('7.7'))tg.disableVerticalSwipes();
+ if(atLeast('7.10'))tg.setBottomBarColor('#d3ff40');
+}
+let connected=false;
+if(inTG&&location.protocol==='https:'&&!location.hostname.endsWith('.github.io'))fetch('./api/info').then(r=>r.json()).then(data=>{if(/^\w{5,32}$/.test(data.bot)){bot=data.bot;connected=true}}).catch(()=>{});
+function syncBack(){
+ if(!atLeast('6.1'))return;
+ if(step==='quiz'||sheet.open)tg.BackButton.show();else tg.BackButton.hide();
+}
+function message(text){
+ clearTimeout(timer);
+ const el=sheet.open?$('#notice'):$('#toast');
+ el.textContent=text;timer=setTimeout(()=>el.textContent='',4500)
+}
+function mode(next){
+ step=next;
+ for(const id of ['home','quiz','result'])$('#'+id).hidden=next!==id;
+ stage.dataset.mode=next;
+ if(atLeast('6.1')){const color=next==='result'?paletteFor(result.id)[0]:'#d3ff40';tg.setHeaderColor(color);tg.setBackgroundColor(color);if(atLeast('7.10'))tg.setBottomBarColor(color)}
+ syncBack();window.scrollTo(0,0);
+}
+function tick(){if(atLeast('6.1'))tg.HapticFeedback?.selectionChanged()}
+function showQuestion(){
+ mode('quiz');
+ const i=route.length,[title,...choices]=questions[i];
+ $('.counter').textContent='Вопрос '+(i+1)+' из 12';
+ $('.progress').innerHTML=questions.map((_,j)=>'<i class="'+(j<=i?'played':'')+'"></i>').join('');
+ $('h2').textContent=title;
+ const box=$('.answers');box.replaceChildren();
+ for(const [j,[answer]] of choices.entries()){
+  const b=document.createElement('button');b.className='answer';
+  const letter=document.createElement('span');letter.textContent='АБВГ'[j];b.append(letter,answer);
+  b.onclick=async event=>{
+   if(busy||step!=='quiz'||route.length!==i||event.detail>1)return;
+   tick();route+=j;
+   if(route.length===12)await finish();
+   else showQuestion();
+  };
+  box.append(b)
+ }
+ const el=$('.qcontent');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+ $('h2').focus({preventScroll:true});
+}
+function back(){
+ if(sheet.open){sheet.close();return}
+ if(busy||step!=='quiz')return;
+ if(route.length){route=route.slice(0,-1);showQuestion()}else mode('home');
+}
+async function finish(){
+ busy=true;$('.counter').textContent='Готовим твою карточку…';
+ try{
+  const id=winner(route),name=tg?.initDataUnsafe?.user?.first_name||'';
+  const file=await paintResult(id,String(name).trim().slice(0,40),bot?'@'+bot:'');
+  const url=URL.createObjectURL(file);
+  result={id,file,url,filename:'tennis-'+id+'.jpg'};
+  stage.style.setProperty('--result',paletteFor(id)[0]);$('#card').src=url;$('#preview').src=url;
+  $('#card').alt=players[id].join('. ');
+  $('#result').style.setProperty('--poster-url','url('+url+')');
+  await $('#card').decode();mode('result');
+  if(atLeast('6.1'))tg.HapticFeedback?.notificationOccurred('success');
+ }catch(err){
+  route=route.slice(0,11);showQuestion();message('Не удалось создать карточку. Попробуй ещё раз.');
+ }finally{busy=false}
+}
+function openSheet(){
+ $('#notice').textContent='';$('#toast').textContent='';
+ sheet.showModal();syncBack();
+}
+sheet.addEventListener('close',()=>{$('#notice').textContent='';syncBack()});
+sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
+sheet.addEventListener('touchstart',e=>{startY=sheet.scrollTop===0?e.touches[0].clientY:null},{passive:true});
+sheet.addEventListener('touchend',e=>{if(startY!==null&&e.changedTouches[0].clientY-startY>66)sheet.close();startY=null},{passive:true});
+function localSave(r){
+ const a=document.createElement('a');a.href=r.url;a.download=r.filename;
+ document.body.append(a);a.click();a.remove();
+}
+async function prepare(r,action){
+ const response=await fetch('./api/'+action+'?id='+r.id,{method:'POST',
+  headers:{'Content-Type':'image/jpeg','X-Telegram-Init-Data':tg.initData},
+  body:r.file,signal:AbortSignal.timeout(18000)});
+ if(!response.ok)throw Error('prepare');
+ return response.json();
+}
+async function doAction(which){
+ if(!result||busy)return;
+ const r=result,isSave=which==='save',button=sheet.open?$(isSave?'#save':'#chat'):$('#download');
+ const text='Мой теннисный типаж — '+players[r.id][0]+'. '+players[r.id][1]+'. А кто ты?';
+ const link=bot?'https://t.me/'+bot+'?startapp':'';
+ busy=true;button.disabled=true;
+ try{
+  if(native&&connected){
+   const data=await prepare(r,which);
+   if(result!==r||(!isSave&&!sheet.open))return;
+   if(isSave){
+    if(!data.url)throw Error('download');
+    tg.downloadFile({url:data.url,file_name:r.filename},ok=>{if(ok&&sheet.open)sheet.close()});
+   }else{
+    if(!data.messageId)throw Error('share');
+    tg.shareMessage(data.messageId,ok=>{if(ok&&sheet.open)sheet.close()});
+   }
+   return;
+  }
+  if(isSave){localSave(r);if(inTG)message('Если загрузка не началась, удерживай карточку для сохранения.');return}
+  const files=[new File([r.file],r.filename,{type:'image/jpeg'})];
+  if(!inTG&&navigator.share&&navigator.canShare?.({files})){
+   await navigator.share({files,text:text+(link?' '+link:'')});return
+  }
+  if(!link||!inTG){return copyForChat(r)}
+  const url='https://t.me/share/url?'+new URLSearchParams({url:link,text});
+  if(inTG)tg.openTelegramLink(url);else window.open(url,'_blank','noopener,noreferrer');
+ }catch(e){
+  if(e.name==='AbortError')return;
+  if(isSave){localSave(r);message('Если скачивание не началось, удерживай картинку и выбери сохранение.')}
+  else message('Не удалось открыть отправку. Сохрани карточку и прикрепи её в чате.');
+ }finally{button.disabled=false;busy=false}
+}
+$('#start').onclick=()=>{tick();route='';showQuestion()};
+$('#back').onclick=back;
+$('#restart').onclick=()=>{
+ if(busy)return;
+ if(result)URL.revokeObjectURL(result.url);
+ result=null;route='';$('#card').removeAttribute('src');$('#preview').removeAttribute('src');
+ showQuestion();
+};
+$('#share').onclick=openSheet;
+$('#download').onclick=$('#save').onclick=()=>doAction('save');
+$('#chat').onclick=()=>doAction('chat');
+document.addEventListener('keydown',e=>{
+ if(e.repeat||sheet.open||busy||step!=='quiz')return;
+ if(/^[1-4]$/.test(e.key))$('.answers').children[Number(e.key)-1].click();
+ if(e.key==='Escape')back()
+});
+
+async function copyForChat(r){
+ try{
+  if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error('clipboard');
+  const png=(async()=>{
+   const bmp=await createImageBitmap(r.file),c=document.createElement('canvas');
+   c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);bmp.close();
+   return new Promise((ok,fail)=>c.toBlob(blob=>blob?ok(blob):fail(Error()),'image/png'))
+  })();
+  await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+  message('Карточка скопирована. Вставь её в нужный чат Telegram.');
+ }catch{localSave(r);message('Прикрепи скачанную карточку к сообщению в Telegram.')}
+}
+
+</script>
+</body></html>
