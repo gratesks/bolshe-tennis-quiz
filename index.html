@@ -16,7 +16,8 @@ svg{width:24px;height:24px;flex-shrink:0}
 main{width:min(100vw,600px);background:var(--lime);padding:var(--top) 0 var(--bottom);position:relative}
 main[data-mode=result]{background:var(--result);color:var(--result-text,var(--black))}
 #home{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vh,48px)}
-#hero{width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 102px)*.8));min-width:min(100%,300px);margin:0 auto}
+.cover{position:relative;width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 102px)*.8));min-width:min(100%,300px);margin:0 auto}
+#replay{position:absolute;left:37.5%;top:31.5%;width:45%;height:36%;border-radius:50%;color:var(--black)}
 canvas,#card{width:100%;display:block}
 .cta{margin:0 4.8%;background:var(--black);height:clamp(60px,8vh,78px);font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;color:var(--lime);border-radius:8px;gap:12px}
 .cta svg{width:27px;height:27px}
@@ -27,18 +28,38 @@ header span{gap:9px}
 .speed{display:inline-block;position:relative;height:16px;width:16px;background:var(--purple);border-radius:50%;margin-left:16px}
 .speed:before{content:'';position:absolute;left:-15px;top:3px;width:18px;height:2px;background:var(--purple);box-shadow:4px 4px var(--purple),8px 8px var(--purple)}
 .progress{display:flex;gap:4px;margin-top:18px}
-.progress i{height:7px;flex:1;background:#14151b2a}
+.progress i{height:7px;flex:1;background:#14151b2a;position:relative}
 .progress i.played{background:var(--purple)}
+.hopper{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none}
+.hopper svg{width:18px;height:18px;position:absolute;top:-5.5px;border-radius:50%;background:var(--purple);color:var(--lime);box-shadow:0 0 0 2px var(--lime)}
+.hopper.forward{--from:calc(-100% - 4px);--spin:-135deg}
+.hopper.reverse{--from:calc(100% + 4px);--spin:135deg}
+.hopper:is(.forward,.reverse){animation:travel .26s linear}
+.hopper:is(.forward,.reverse) svg{animation:hop .26s linear}
+@keyframes travel{from{transform:translateX(var(--from))}}
+@keyframes hop{
+ 0%{transform:rotate(var(--spin));animation-timing-function:ease-out}
+ 46%{transform:translateY(-9px) rotate(calc(var(--spin)*.54));animation-timing-function:ease-in}
+ 88%{transform:scale(1.09,.9) rotate(0)}
+ 100%{transform:none}
+}
 .counter{font-size:16px;font-weight:bold;color:var(--purple);margin:clamp(22px,5vh,48px) 0 14px}
 h2{font-size:clamp(26px,6.6vw,36px);line-height:1.04;letter-spacing:-.045em;outline:none;text-wrap:pretty;margin:0}
 .answers{display:grid;gap:10px;margin:clamp(24px,5vh,44px) 0 14px}
 .answer{border:2px solid var(--black);width:100%;text-align:left;justify-content:flex-start;border-radius:8px;padding:13px;font-size:clamp(17px,4.2vw,20px);letter-spacing:-.025em;font-weight:600;gap:14px;min-height:70px}
 .answer span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--lime);font-size:17px;font-weight:bold}
 .back{font-size:16px;min-height:44px;gap:2px}
-.flash{animation:appear .18s ease-out}
-@keyframes appear{from{transform:translateY(7px);opacity:.2}}
+.flash{animation:appear .17s ease-out}
+@keyframes appear{from{transform:translateX(var(--shift));opacity:.48}}
 .final{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-#card{width:min(100%,max(270px,calc((var(--h) - var(--top) - var(--bottom) - 76px)*.5625)));margin:auto}
+.print{position:relative;width:min(100%,max(270px,calc((var(--h) - var(--top) - var(--bottom) - 76px)*.5625)));margin:auto}
+.stripes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stripes i{position:absolute;left:0;width:100%;height:calc(6.25% + 1px);background:var(--result);animation:printLine .26s cubic-bezier(.36,.03,.17,1) both}
+.stripes i:after{content:'';position:absolute;top:0;bottom:0;left:-10px;width:10px;background:var(--ink);box-shadow:-7px 0 var(--result),-10px 0 var(--ink)}
+.stripes i:nth-child(even){animation-name:printReverse}
+.stripes i:nth-child(even):after{left:100%;transform:scaleX(-1)}
+@keyframes printLine{to{transform:translateX(calc(100% + 24px))}}
+@keyframes printReverse{to{transform:translateX(calc(-100% - 24px))}}
 .actions{padding:12px 0 0;width:90.4%;margin:0 auto;border-top:2px solid}
 .round{background:var(--result-text,var(--black));width:clamp(44px,6vh,52px);aspect-ratio:1;border-radius:50%;color:var(--result)}
 #restart{font-size:16px;letter-spacing:-.025em;min-height:44px;gap:7px}
@@ -57,7 +78,7 @@ main{min-height:var(--h)}
 }
 @media(max-height:700px){.answer{padding:10px;min-height:56px}.answers{gap:8px;margin:22px 0 10px}.counter{margin:18px 0 12px}h2{font-size:25px}#home{gap:14px}}
 @media(hover:hover){.cta:hover,.answer:hover,.round:hover{background:var(--purple);color:white}.answer:hover{border-color:var(--purple)}.answer:hover span{background:var(--lime);color:var(--purple)}.back:hover,#restart:hover{opacity:.68}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#replay,.stripes{display:none}}
 #sheet{border:none;background:var(--purple);color:white;margin:auto auto 0;padding:0 16px max(16px,var(--bottom));width:min(100%,510px);max-width:100%;max-height:calc(var(--h) - var(--top));border-radius:24px 24px 0 0;box-shadow:0 -1px 0 #ffffff31;overflow:auto;overscroll-behavior:contain}
 #sheet[open]{display:flex;align-items:center;flex-direction:column;animation:open .24s ease-out}
 @keyframes open{from{transform:translateY(100%)}}
@@ -86,16 +107,16 @@ main{min-height:var(--h)}
 <symbol id="returnIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main id="stage" data-mode="home">
-<section id="home"><div id="hero" role="img" aria-label="Кто ты в теннисе? 12 вопросов о тебе. 16 теннисных типажей. Теннис знать необязательно."></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
+<section id="home"><div class="cover"><div id="hero" role="img" aria-label="Кто ты в теннисе? 12 вопросов о тебе. 16 теннисных типажей. Теннис знать необязательно."></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
 <section id="quiz" hidden><header><span><b class="speed"></b>ТЕСТ НА ХАРАКТЕР</span><strong>12 × 16</strong></header>
-<div class="progress"></div>
+<div class="progress" aria-hidden="true"></div>
 <div class="qcontent">
 <div class="counter"></div>
 <h2 tabindex="-1"></h2><div class="answers"></div>
 <button class="back" id="back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>Назад</button></div>
 </section>
 <section id="result" hidden>
-<div class="final"><img id="card" alt="Карточка результата">
+<div class="final"><div class="print"><img id="card" alt="Карточка результата"><div class="stripes" aria-hidden="true"></div></div>
 <div class="actions">
 <button class="round" id="download" aria-label="Сохранить" title="Сохранить"><svg><use href="#saveIcon"/></svg></button>
 <button id="restart"><svg><use href="#returnIcon"/></svg>Пройти ещё раз</button>
@@ -222,8 +243,8 @@ if(typeof module!=='undefined') module.exports={players,questions,winner,score,o
  ['#ffdf39','#e33220'],['#e4cbff','#582483'],['#E2FC3C','#6F33B0'],['#6F33B0','#E2FC3C']];
  return palettes[Object.keys(players).indexOf(id)];
 }
-// Общий макет для офлайн-версии и экспорта. 1080 × 1350.
-function poster(id,cover=false,user="",handle=""){
+// Фон корта и координаты растра кэшируются только для обложки.
+function poster(id,cover=false,user="",handle="",layers=null){
  const index=Object.keys(players).indexOf(id);
  const [name,title,story,line]=players[id];
  const [bg,ink]=paletteFor(id);
@@ -251,12 +272,22 @@ function poster(id,cover=false,user="",handle=""){
  for(let i=-1;i<=1;i++)rect(-880,177*i,1760,6,bg);
  rect(-374,-520,7,1040,bg);rect(383,-520,7,1040,bg);
  rect(462,-520,7,1040,bg);c.restore();
+ if(layers){
+  layers.court=document.createElement('canvas');
+  layers.court.width=1080;layers.court.height=520;
+  layers.court.getContext('2d').drawImage(cv,0,410,1080,520,0,0,1080,520);
+  layers.points=[];layers.streaks=[];
+ }
  // Траектория и полутоновая печать на сферической поверхности.
  let seed=127+index;
  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
  const x0=550+Math.cos(index*1.7)*99,y0=667,R=239;
  c.save();c.translate(x0,y0);c.rotate(-0.25);
- for(let i=0;i<40;i++){let y=rand()*385-195;rect(-255-rand()*600,y,240+rand()*200,rand()*6+.8,bg)}
+ for(let i=0;i<40;i++){
+  const y=rand()*385-195,x=-255-rand()*600,w=240+rand()*200,h=rand()*6+.8;
+  rect(x,y,w,h,bg);
+  if(layers)layers.streaks.push([x,y,w,h]);
+ }
  c.restore();
  dot(x0+10,y0+12,R+5,'#13151a');dot(x0,y0,R+3,bg);
  c.save();c.translate(x0,y0);c.rotate(.42+index*.71);
@@ -268,6 +299,7 @@ function poster(id,cover=false,user="",handle=""){
   const A=.42+index*.71;
   let l=(a*Math.cos(A)-b*Math.sin(A))*.48+(b*Math.cos(A)+a*Math.sin(A))*.68-.53*z;
   const shade=Math.min(1,Math.max(0,.39+l*.77+.40*(1-z)+rand()*.19));
+  if(layers)layers.points.push([x,y,a,b,z,Math.max(.15,shade*4.8)]);
   const radius=seam<.049?0:seam<.073?3.7:Math.max(.15,shade*4.8);
   if(radius)dot(x,y,radius,ink);
  }
@@ -304,7 +336,65 @@ async function paintResult(id,user,handle){
  const c=poster(id,false,user,handle);
  const bytes=atob(c.toDataURL('image/jpeg',.955).split(',')[1]);const view=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)view[i]=bytes.charCodeAt(i);return new Blob([view],{type:'image/jpeg'});
 }
-document.querySelector('#hero').append(poster('m',true));
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function setupServe(){
+ const hero=document.querySelector('#hero'),layers={};
+ const cover=poster('m',true,'','',layers);
+ hero.append(cover);
+ const replay=document.querySelector('#replay');
+ const c=cover.getContext('2d'),[bg,ink]=paletteFor('m');
+ const still=document.createElement('canvas');
+ still.width=1080;still.height=520;
+ still.getContext('2d').drawImage(cover,0,410,1080,520,0,0,1080,520);
+ let frame=0;
+ function stop(){
+  cancelAnimationFrame(frame);frame=0;
+  c.drawImage(still,0,410);
+ }
+ function serve(){
+  if(frame||reducedMotion.matches||document.hidden||hero.parentElement.hidden)return;
+  let start,previous=-1;
+  function draw(now){
+   if(start===undefined)start=now;
+   const k=Math.floor((now-start)*30/1000);
+   if(k>=24||hero.parentElement.hidden||reducedMotion.matches){stop();return}
+   frame=requestAnimationFrame(draw);
+   if(k===previous)return;
+   previous=k;
+   // Отскок на 9-м кадре, затем замедление на подлёте к камере.
+   const t=k/24,u=Math.min(1,k/9),v=Math.max(0,(k-9)/15);
+   const x=649-836*(1-t)**2.12;
+   const scale=.46+.54*(1-(1-t)**1.55);
+   const y=k<=9?525+242*u*u:667+100*(1-v)**3;
+   const squash=k===9?.89:k===10?1.04:1;
+   const spin=(x-649)/213,co=Math.cos(spin),si=Math.sin(spin);
+   c.save();c.beginPath();c.rect(0,410,1080,520);c.clip();
+   c.drawImage(layers.court,0,410);
+   c.translate(x,y);c.scale(scale/squash,scale*squash);
+   c.save();c.rotate(-.25);c.fillStyle=bg;
+   for(const line of layers.streaks)c.fillRect(...line);
+   c.restore();
+   c.fillStyle='#13151a';c.beginPath();c.arc(10,12,244,0,2*Math.PI);c.fill();
+   c.fillStyle=bg;c.beginPath();c.arc(0,0,242,0,2*Math.PI);c.fill();
+   c.rotate(.42);c.beginPath();c.arc(0,0,239,0,2*Math.PI);c.clip();
+   // Вращается шов, а тень и полутоновая сетка остаются на месте.
+   c.fillStyle=ink;c.beginPath();
+   for(const [px,py,a,b,z,r] of layers.points){
+    const ax=a*co+b*si,by=b*co-a*si;
+    const d=Math.abs(Math.abs(ax+.15*z)-(.465+.63*by*by));
+    if(d<.049)continue;
+    const radius=d<.073?3.7:r;
+    c.moveTo(px+radius,py);c.arc(px,py,radius,0,2*Math.PI);
+   }
+   c.fill();c.restore();
+  }
+  frame=requestAnimationFrame(draw);
+ }
+ replay.onclick=serve;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)stop()});
+ return serve;
+}
+const serve=setupServe();
 
 
 </script><script>'use strict';
@@ -336,13 +426,20 @@ function mode(next){
  stage.dataset.mode=next;
  if(atLeast('6.1')){const color=next==='result'?paletteFor(result.id)[0]:'#E2FC3C';tg.setHeaderColor(color);tg.setBackgroundColor(color);if(atLeast('7.10'))tg.setBottomBarColor(color)}
  syncBack();window.scrollTo(0,0);
+ if(next==='home')serve();
 }
 function tick(){if(atLeast('6.1'))tg.HapticFeedback?.selectionChanged()}
-function showQuestion(){
+function showQuestion(direction=0){
  mode('quiz');
  const i=route.length,[title,...choices]=questions[i];
  $('.counter').textContent='Вопрос '+(i+1)+' из 12';
- $('.progress').innerHTML=questions.map((_,j)=>'<i class="'+(j<=i?'played':'')+'"></i>').join('');
+ const progress=$('.progress');
+ progress.innerHTML=questions.map((_,j)=>'<i class="'+(j<=i?'played':'')+'"></i>').join('');
+ const hopper=document.createElement('span');
+ hopper.className='hopper';
+ hopper.innerHTML='<svg><use href="#ballIcon"/></svg>';
+ progress.children[i].append(hopper);
+ if(direction)hopper.classList.add(direction>0?'forward':'reverse');
  $('h2').textContent=title;
  const box=$('.answers');box.replaceChildren();
  for(const [j,[answer]] of choices.entries()){
@@ -352,17 +449,30 @@ function showQuestion(){
    if(busy||step!=='quiz'||route.length!==i||event.detail>1)return;
    tick();route+=j;
    if(route.length===12)await finish();
-   else showQuestion();
+   else showQuestion(1);
   };
   box.append(b)
  }
- const el=$('.qcontent');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+ const el=$('.qcontent');el.style.setProperty('--shift',direction<0?'-10px':'10px');
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
  $('h2').focus({preventScroll:true});
 }
 function back(){
  if(sheet.open){sheet.close();return}
  if(busy||step!=='quiz')return;
- if(route.length){route=route.slice(0,-1);showQuestion()}else mode('home');
+ if(route.length){route=route.slice(0,-1);showQuestion(-1)}else mode('home');
+}
+function revealCard(ink){
+ const strips=$('.stripes');strips.replaceChildren();
+ if(reducedMotion.matches)return;
+ strips.style.setProperty('--ink',ink);
+ for(let row=0;row<16;row++){
+  const strip=document.createElement('i');
+  strip.style.top=row*6.25+'%';
+  strip.style.animationDelay=row*19+'ms';
+  if(row===15)strip.onanimationend=()=>strips.replaceChildren();
+  strips.append(strip);
+ }
 }
 async function finish(){
  busy=true;$('.counter').textContent='Готовим твою карточку…';
@@ -377,7 +487,7 @@ async function finish(){
   $('#card').src=url;$('#preview').src=url;
   $('#card').alt=players[id].join('. ');
   $('#result').style.setProperty('--poster-url','url('+url+')');
-  await $('#card').decode();mode('result');
+  await $('#card').decode();revealCard(ink);mode('result');
   if(atLeast('6.1'))tg.HapticFeedback?.notificationOccurred('success');
  }catch(err){
   route=route.slice(0,11);showQuestion();message('Не удалось создать карточку. Попробуй ещё раз.');
@@ -435,6 +545,7 @@ async function doAction(which){
   else message('Не удалось открыть отправку. Сохрани карточку и прикрепи её в чате.');
  }finally{button.disabled=false;busy=false}
 }
+serve();
 $('#start').onclick=()=>{tick();route='';showQuestion()};
 $('#back').onclick=back;
 $('#restart').onclick=()=>{
