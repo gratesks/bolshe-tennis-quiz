@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#E2FC3C"><title>Кто ты в теннисе? — БОЛЬШЕ!</title>
-<meta name="description" content="12 вопросов о твоём характере. Узнай свой теннисный типаж и поделись карточкой с друзьями.">
-<style>:root{--lime:#E2FC3C;--purple:#6F33B0;--black:#13151a;--h:var(--tg-viewport-stable-height,100dvh);--top:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bottom:max(16px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
+<meta name="theme-color" content="#EFE8FC"><title>Кто ты из теннисистов? — БОЛЬШЕ!</title>
+<meta name="description" content="12 вопросов, чтобы узнать, кто ты из теннисистов. Сохрани результат или поделись им с друзьями.">
+<style>:root{--lime:#E2FC3C;--paper:#EFE8FC;--purple:#6F33B0;--black:#13151a;--h:var(--tg-viewport-stable-height,100dvh);--top:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bottom:max(16px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body,html{margin:0;color:var(--black);font:16px/1.26 Arial,Helvetica,sans-serif}
@@ -13,7 +13,7 @@ button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 button:disabled{opacity:.6;cursor:progress}
 svg{width:24px;height:24px;flex-shrink:0}
-main{width:min(100vw,600px);background:var(--lime);padding:var(--top) 0 var(--bottom);position:relative}
+main{width:min(100vw,600px);background:var(--paper);padding:var(--top) 0 var(--bottom);position:relative}
 main[data-mode=result]{background:var(--result);color:var(--result-text,var(--black))}
 #home{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vw,28px)}
 .cover{position:relative;width:min(100%,calc((var(--h) - var(--top) - var(--bottom) - 110px)*1080/930));min-width:min(100%,300px);margin:0 auto}
@@ -31,7 +31,7 @@ header span{gap:9px}
 .progress i{height:7px;flex:1;background:#14151b2a;position:relative}
 .progress i.played{background:var(--purple)}
 .hopper{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none}
-.hopper svg{width:18px;height:18px;position:absolute;top:-5.5px;border-radius:50%;background:var(--purple);color:var(--lime);box-shadow:0 0 0 2px var(--lime)}
+.hopper svg{width:18px;height:18px;position:absolute;top:-5.5px;border-radius:50%;background:var(--purple);color:var(--lime);box-shadow:0 0 0 2px var(--paper)}
 .hopper.forward{--from:calc(-100% - 4px);--spin:-135deg}
 .hopper.reverse{--from:calc(100% + 4px);--spin:135deg}
 .hopper:is(.forward,.reverse){animation:travel .26s linear}
@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,6.6vw,36px);line-height:1.04;letter-spacing:-.045em;outl
 .flash{animation:appear .17s ease-out}
 @keyframes appear{from{transform:translateX(var(--shift));opacity:.48}}
 .final{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.print{position:relative;width:min(100%,max(270px,calc((var(--h) - var(--top) - var(--bottom) - 76px)*.5625)));margin:auto}
+.print{position:relative;width:min(100%,max(216px,calc((var(--h) - var(--top) - var(--bottom) - 122px)*.5625)));margin:auto}
 .stripes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .stripes i{position:absolute;left:0;width:100%;height:calc(6.25% + 1px);background:var(--result);animation:printLine .26s cubic-bezier(.36,.03,.17,1) both}
 .stripes i:after{content:'';position:absolute;top:0;bottom:0;left:-10px;width:10px;background:var(--ink);box-shadow:-7px 0 var(--result),-10px 0 var(--ink)}
@@ -60,7 +60,12 @@ h2{font-size:clamp(26px,6.6vw,36px);line-height:1.04;letter-spacing:-.045em;outl
 .stripes i:nth-child(even):after{left:100%;transform:scaleX(-1)}
 @keyframes printLine{to{transform:translateX(calc(100% + 24px))}}
 @keyframes printReverse{to{transform:translateX(calc(-100% - 24px))}}
-.actions{padding:12px 0 0;width:90.4%;margin:0 auto;border-top:2px solid}
+.actions{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;padding:8px 0 0;width:90.4%;margin:0 auto}
+.share-result{grid-column:1/-1;background:var(--result-text,var(--black));color:var(--result);min-height:50px;border-radius:8px;padding:8px 12px;font-size:clamp(16px,4.7vw,20px);letter-spacing:-.025em}
+.share-result svg{width:21px;height:21px}
+#download{grid-column:1;width:44px}
+#restart{grid-column:2}
+@media(hover:hover){.share-result:hover{opacity:.83}}
 .round{background:var(--result-text,var(--black));width:clamp(44px,6vh,52px);aspect-ratio:1;border-radius:50%;color:var(--result)}
 #restart{font-size:16px;letter-spacing:-.025em;min-height:44px;gap:7px}
 #restart svg{width:19px}
@@ -71,7 +76,7 @@ main[data-mode=result]{width:min(560px,max(320px,calc((var(--h) - 130px)*.5625))
 #quiz{padding-top:24px}
 }
 @media(max-width:600px){
-body{background:var(--lime)}
+body{background:var(--paper)}
 main{min-height:var(--h)}
 #home,.final{min-height:calc(var(--h) - var(--top) - var(--bottom))}
 #hero{margin:0 auto}
@@ -107,8 +112,8 @@ main{min-height:var(--h)}
 <symbol id="returnIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main id="stage" data-mode="home">
-<section id="home"><div class="cover"><div id="hero" role="img" aria-label="Тест на характер. Кто ты в теннисе?"></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
-<section id="quiz" hidden><header><span><img class="quiz-logo" id="quizLogo" src="data:image/png;base64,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" width="32" height="22" alt="">ТЕСТ НА ХАРАКТЕР</span></header>
+<section id="home"><div class="cover"><div id="hero" role="img" aria-label="12 вопросов. Кто ты из теннисистов?"></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
+<section id="quiz" hidden><header><span><img class="quiz-logo" id="quizLogo" src="data:image/png;base64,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" width="32" height="22" alt="">12 ВОПРОСОВ</span></header>
 <div class="progress" aria-hidden="true"></div>
 <div class="qcontent">
 <div class="counter"></div>
@@ -118,15 +123,15 @@ main{min-height:var(--h)}
 <section id="result" hidden>
 <div class="final"><div class="print"><img id="card" alt="Карточка результата"><div class="stripes" aria-hidden="true"></div></div>
 <div class="actions">
+<button class="share-result" id="share"><svg aria-hidden="true"><use href="#shareIcon"/></svg>Поделиться результатом</button>
 <button class="round" id="download" aria-label="Сохранить" title="Сохранить"><svg><use href="#saveIcon"/></svg></button>
 <button id="restart"><svg><use href="#returnIcon"/></svg>Пройти ещё раз</button>
-<button class="round" id="share" aria-label="Поделиться" title="Поделиться"><svg><use href="#shareIcon"/></svg></button>
 </div></div></section>
 </main>
 <dialog id="sheet" aria-label="Поделиться результатом"><form method="dialog"><button class="grip" aria-label="Закрыть"></button></form>
 <img id="preview" alt="Предпросмотр карточки">
-<button class="send" id="chat"><svg><use href="#plane"/></svg>В чат</button>
-<button class="send" id="save"><svg><use href="#saveIcon"/></svg>Сохранить</button>
+<button class="send" id="chat"><svg><use href="#plane"/></svg>Отправить ссылку</button>
+<button class="send" id="save"><svg><use href="#saveIcon"/></svg>Сохранить картинку</button>
 <div id="notice" role="status"></div>
 </dialog><div id="toast" role="status"></div>
 
@@ -235,7 +240,8 @@ if(typeof module!=='undefined') module.exports={players,questions,winner,score,o
 
 
 
-</script><script>function paletteFor(id){
+</script><script>const QUIZ_BG="#EFE8FC";
+function paletteFor(id){
  const palettes=[
  ['#E2FC3C','#6F33B0'],['#ff653a','#671030'],['#ffcf31','#6F33B0'],['#6F33B0','#E2FC3C'],
  ['#ff9bde','#a11335'],['#E2FC3C','#722aea'],['#E2FC3C','#6F33B0'],['#e2cbff','#4020c3'],
@@ -247,7 +253,8 @@ if(typeof module!=='undefined') module.exports={players,questions,winner,score,o
 function poster(id,cover=false,user="",handle="",layers=null,portrait=null){
  const index=Object.keys(players).indexOf(id);
  const [name,title,story,line]=players[id];
- const [bg,ink]=paletteFor(id);
+ const [bg,ink]=cover?[QUIZ_BG,'#6F33B0']:paletteFor(id);
+ const ballBg=cover?'#E2FC3C':bg;
  const cv=document.createElement('canvas');cv.width=1080;cv.height=cover?930:1920;
  const c=cv.getContext('2d',{alpha:false,willReadFrequently:true});
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
@@ -273,13 +280,13 @@ function poster(id,cover=false,user="",handle="",layers=null,portrait=null){
    c.drawImage(mark,52,32,72,72*mark.height/mark.width);
   }
  }
- type(cover?'ТЕСТ НА ХАРАКТЕР':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
+ type(cover?'12 ВОПРОСОВ':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
  if(!cover){
   if(user){c.textAlign='right';type(user,1026,72,36,350,textColor,'bold',-.025);c.textAlign='left'}
   else type(num+' / 16',875,72,37,155,textColor,'bold',-.035,1);
  }
  rect(52,104,976,4,textColor);
- const [first,last]=cover?['КТО ТЫ','В ТЕННИСЕ?']:name.toUpperCase().split(' ');
+ const [first,last]=cover?['КТО ТЫ ИЗ','ТЕННИСИСТОВ?']:name.toUpperCase().split(' ');
  type(first,46,201,101,980,textColor,'900',-.035);
  type(last,42,365,181,982,textColor,'900',-.035,1);
  c.save();c.beginPath();c.rect(0,410,1080,520);c.clip();rect(0,410,1080,520,ink);
@@ -300,11 +307,11 @@ function poster(id,cover=false,user="",handle="",layers=null,portrait=null){
  c.save();c.translate(x0,y0);c.rotate(-0.25);
  for(let i=0;i<40;i++){
   const y=rand()*385-195,x=-255-rand()*600,w=240+rand()*200,h=rand()*6+.8;
-  rect(x,y,w,h,bg);
+  rect(x,y,w,h,ballBg);
   if(layers)layers.streaks.push([x,y,w,h]);
  }
  c.restore();
- dot(x0+10,y0+12,R+5,'#13151a');dot(x0,y0,R+3,bg);
+ dot(x0+10,y0+12,R+5,'#13151a');dot(x0,y0,R+3,ballBg);
  c.save();c.translate(x0,y0);c.rotate(.42+index*.71);
  c.beginPath();c.arc(0,0,R,0,Math.PI*2);c.clip();
  for(let j=-38;j<=38;j++)for(let i=-38;i<=38;i++){
@@ -432,9 +439,9 @@ const inTG=Boolean(tg?.initData), native=inTG&&atLeast('8.0');
 let route='',result=null,busy=false,timer,bot='BolsheTennisQuizBot',step='home',startY=null;
 if(tg){
  tg.ready();tg.expand();
- if(atLeast('6.1')){tg.setHeaderColor('#E2FC3C');tg.setBackgroundColor('#E2FC3C');tg.BackButton.onClick(back)}
+ if(atLeast('6.1')){tg.setHeaderColor(QUIZ_BG);tg.setBackgroundColor(QUIZ_BG);tg.BackButton.onClick(back)}
  if(atLeast('7.7'))tg.disableVerticalSwipes();
- if(atLeast('7.10'))tg.setBottomBarColor('#E2FC3C');
+ if(atLeast('7.10'))tg.setBottomBarColor(QUIZ_BG);
 }
 let connected=false;
 if(inTG&&location.protocol==='https:'&&!location.hostname.endsWith('.github.io'))fetch('./api/info').then(r=>r.json()).then(data=>{if(/^\w{5,32}$/.test(data.bot)){bot=data.bot;connected=true}}).catch(()=>{});
@@ -451,7 +458,7 @@ function mode(next){
  step=next;
  for(const id of ['home','quiz','result'])$('#'+id).hidden=next!==id;
  stage.dataset.mode=next;
- if(atLeast('6.1')){const color=next==='result'?paletteFor(result.id)[0]:'#E2FC3C';tg.setHeaderColor(color);tg.setBackgroundColor(color);if(atLeast('7.10'))tg.setBottomBarColor(color)}
+ if(atLeast('6.1')){const color=next==='result'?paletteFor(result.id)[0]:QUIZ_BG;tg.setHeaderColor(color);tg.setBackgroundColor(color);if(atLeast('7.10'))tg.setBottomBarColor(color)}
  syncBack();window.scrollTo(0,0);
  if(next==='home')serve();
 }
@@ -520,7 +527,10 @@ async function finish(){
   route=route.slice(0,11);showQuestion();message('Не удалось создать карточку. Попробуй ещё раз.');
  }finally{busy=false}
 }
+function cardFile(r){return new File([r.file],r.filename,{type:'image/jpeg'})}
+function canShareCard(r){try{return Boolean(navigator.share&&navigator.canShare?.({files:[cardFile(r)]}))}catch{return false}}
 function openSheet(){
+ $('#chat').lastChild.textContent=(native&&connected)||canShareCard(result)?'Поделиться картинкой':inTG?'Отправить ссылку':'Скопировать картинку';
  $('#notice').textContent='';$('#toast').textContent='';
  sheet.showModal();syncBack();
 }
@@ -559,8 +569,8 @@ async function doAction(which){
    return;
   }
   if(isSave){localSave(r);if(inTG)message('Если загрузка не началась, удерживай карточку для сохранения.');return}
-  const files=[new File([r.file],r.filename,{type:'image/jpeg'})];
-  if(!inTG&&navigator.share&&navigator.canShare?.({files})){
+  const files=[cardFile(r)];
+  if(canShareCard(r)){
    await navigator.share({files,text:text+(link?' '+link:'')});return
   }
   if(!link||!inTG){return copyForChat(r)}
