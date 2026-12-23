@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EFE8FC"><title>Кто ты из теннисистов? — БОЛЬШЕ!</title>
-<meta name="description" content="12 вопросов, чтобы узнать, кто ты из теннисистов. Сохрани результат или поделись им с друзьями.">
+<meta name="description" content="15 вопросов, чтобы узнать, кто ты из теннисистов. Сохрани результат или поделись им с друзьями.">
 <style>:root{--lime:#E2FC3C;--paper:#EFE8FC;--purple:#6F33B0;--black:#13151a;--h:var(--tg-viewport-stable-height,100dvh);--top:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bottom:max(16px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -100,6 +100,14 @@ main{min-height:var(--h)}
 #notice:not(:empty){bottom:calc(140px + var(--bottom))}
 
 
+
+.answers.visual{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:clamp(16px,3vh,28px) 0 10px}
+.visual .answer{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;gap:0;overflow:hidden;min-height:0;border-radius:10px;text-align:left;background:var(--paper)}
+.visual .answer img{display:block;width:100%;aspect-ratio:320/210;object-fit:cover;background:#d5c2f3;border-bottom:2px solid var(--black)}
+.visual-label{display:flex;align-items:center;gap:7px;min-height:50px;padding:8px;font-size:clamp(13px,3.8vw,16px);line-height:1.13;letter-spacing:-.02em}
+.visual .answer .letter{width:24px;height:24px;font-size:12px}
+@media(max-height:700px){.answers.visual{gap:7px;margin:14px 0 8px}.visual-label{padding:6px;min-height:42px}.visual .answer img{aspect-ratio:1.75}}
+@media(hover:hover){.visual .answer:hover{background:var(--purple);color:white}}
 </style>
 <script>if(/tgWebApp(Data|Platform|Version)=/.test(location.hash+location.search))document.write('<script src="https://telegram.org/js/telegram-web-app.js?65"><\/script>')</script>
 </head>
@@ -112,8 +120,8 @@ main{min-height:var(--h)}
 <symbol id="returnIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main id="stage" data-mode="home">
-<section id="home"><div class="cover"><div id="hero" role="img" aria-label="12 вопросов. Кто ты из теннисистов?"></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
-<section id="quiz" hidden><header><span><img class="quiz-logo" id="quizLogo" src="data:image/png;base64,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" width="32" height="22" alt="">12 ВОПРОСОВ</span></header>
+<section id="home"><div class="cover"><div id="hero" role="img" aria-label="15 вопросов. Кто ты из теннисистов?"></div><button id="replay" aria-label="Повторить подачу мяча"></button></div><button class="cta" id="start"><svg><use href="#ballIcon"/></svg>Начать тест</button></section>
+<section id="quiz" hidden><header><span><img class="quiz-logo" id="quizLogo" src="data:image/png;base64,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" width="32" height="22" alt="">15 ВОПРОСОВ</span></header>
 <div class="progress" aria-hidden="true"></div>
 <div class="qcontent">
 <div class="counter"></div>
@@ -156,73 +164,306 @@ const players = {
  e: ['Елена Рыбакина','Снаружи абсолютное спокойствие, внутри — свои амбиции','По твоему лицу трудно понять, играешь ты первый круг или финал. Пока остальные пытаются угадать, волнуешься ли ты, у тебя в голове уже стоит следующая цель.','Радуюсь. Это я сейчас и радуюсь.']
 };
 const questions = [
- ['«Надо как-нибудь собраться», — пишут в чате. Что от тебя прилетит следом?',
-  ['«Пятница, семь. Кидаю бронь»','wksg'],
-  ['«У меня дома! Кого ещё зовём?»','apbh'],
-  ['«Как-нибудь мне удобно. Давайте где-нибудь»','muin'],
-  ['Реакция ❤️. Дальше слежу за перепиской','orez']],
- ['До отправления поезда три минуты. Вы с друзьями только вбегаете на вокзал. Что ты делаешь?',
-  ['Мчусь на перрон. Где наш вагон, узнаю по пути','habi'],
-  ['На ходу распределяю, кто что тащит','kgwn'],
-  ['Сверяюсь с табло. Не хватало ещё бежать не туда','sezr'],
-  ['Задыхаясь, озвучиваю происходящее как спортивный комментатор','upmo']],
- ['На встрече коллега выдаёт твою идею за свою. Все в восторге. Твоя реакция?',
-  ['«Как приятно слышать свою идею в таком исполнении»','mbuh'],
-  ['Покажу первый набросок и расскажу, как появилась идея','gnwz'],
-  ['Промолчу, а вечером раз двадцать прокручу разговор в голове','rosp'],
-  ['Дождусь конца встречи и поговорю с человеком один на один','ekai']],
- ['«Мы же просто развлекаемся!» — напоминают тебе за настолкой. А ты?',
-  ['В третий раз зачитываю пункт 4.2 правил','zwmk'],
-  ['Предлагаю сыграть на желание. Теперь точно веселее','huba'],
-  ['Киваю. И запоминаю, кто сейчас на сколько очков впереди','neso'],
-  ['Тоже так думаю. Но почему-то обидно, что проигрываю','ripg']],
- ['«Я всё испортил», — пишет друг и пропадает. Что ты ему отправишь?',
-  ['«Тебе нужен совет или просто выговориться?»','gokr'],
-  ['«Я у подъезда. Выходи, пройдёмся»','apsh'],
-  ['«Так, по порядку. Что конкретно случилось?»','wnze'],
-  ['«Смотря что. У меня есть лопата»','uimb']],
- ['Что у тебя в заметках телефона?',
-  ['Список дел. У выполненных стоят галочки','swzk'],
-  ['Фраза из сна, идея для фильма и ещё кое-что очень личное','orum'],
-  ['Места, куда надо съездить, и люди, которых надо туда затащить','bhap'],
-  ['Пара целей на год, о которых пока никто не знает','engi']],
- ['На вечеринке включают караоке. Где тебя искать через полчаса?',
-  ['В центре зала. Сейчас будет припев, снимайте','bhaz'],
-  ['Пою дуэтом с тем, кто стеснялся выйти один','pwkr'],
-  ['С невозмутимым лицом читаю рэп под чужой минус','iumn'],
-  ['На кухне. У нас тут разговор интереснее концерта','soge']],
- ['Тебе показывают, как «правильно» делать то, что у тебя и так получается. Что дальше?',
-  ['Проверю оба способа и сравню результат','zswg'],
-  ['Поблагодарю и продолжу по-своему','neko'],
-  ['Теперь даже не помню, куда девать руки','prha'],
-  ['Попробую третий способ. Чисто из интереса','ibum']],
- ['Завтра первый день отпуска. Чемодан собран, а рейс отменили. Твой ход?',
-  ['Открываю карту вылетов. Где ещё тепло?','hbiu'],
-  ['Уже подаю заявку на возврат и смотрю новые даты','gwsz'],
-  ['Разбирать чемодан сегодня точно не буду. Закажу еду и погрущу','oren'],
-  ['Зову друзей на курорт «Всё включено». Адрес у них есть','pamk']],
- ['Спор закончился вчера, а идеальный ответ пришёл в голову только сейчас. Что с ним делать?',
-  ['Отправить. У спора нет срока давности','nmzb'],
-  ['Оставить для следующего воображаемого спора в душе','rows'],
-  ['Рассказать друзьям. Хоть кто-то оценит','iuha'],
-  ['Удалить из черновиков. Мы уже помирились','kpge']],
- ['Какой комплимент тебе особенно приятно услышать?',
-  ['«Как тебе вообще такое в голову пришло?»','minu'],
-  ['«С тобой даже очередь в поликлинике была бы весёлой»','apbh'],
-  ['«Я знаю, сколько сил тебе это стоило»','zser'],
-  ['«С тобой я могу сказать всё как есть»','kgow']],
- ['Последний мяч — и ты выигрываешь любительский турнир по теннису. Что попадает на видео?',
-  ['Ракетка летит на корт, я бегу обнимать своих','barp'],
-  ['Короткий кивок. Улыбку видно только на повторе','eson'],
-  ['Даю интервью. Вместо микрофона у меня банан','uihm'],
-  ['Я уже у сетки и говорю сопернику, какой мяч он круто вытащил','wkgz']]
+ [
+  "Тебя добавили в новый групповой чат.",
+  [
+   "Через пять минут отправляю первый мем.",
+   "iuah"
+  ],
+  [
+   "Сразу отключаю уведомления.",
+   "oesr"
+  ],
+  [
+   "Выясняю, зачем мы здесь собрались.",
+   "mgnw"
+  ],
+  [
+   "Через неделю я уже администратор.",
+   "kbzp"
+  ]
+ ],
+ [
+  "До отправления поезда три минуты. Вы с друзьями только вбегаете на вокзал. Что ты делаешь?",
+  [
+   "Мчусь на перрон. Где наш вагон, узнаю по пути",
+   "habi"
+  ],
+  [
+   "На ходу распределяю, кто что тащит",
+   "kgwn"
+  ],
+  [
+   "Сверяюсь с табло. Не хватало ещё бежать не туда",
+   "sezr"
+  ],
+  [
+   "Задыхаясь, озвучиваю происходящее как спортивный комментатор",
+   "upmo"
+  ]
+ ],
+ [
+  "Ты выиграл миллион рублей. Первая покупка?",
+  [
+   "Билеты туда, где я ещё не был.",
+   "haiu"
+  ],
+  [
+   "Что-нибудь неприлично красивое.",
+   "bopr"
+  ],
+  [
+   "Ничего. Пусть пока полежат.",
+   "sewn"
+  ],
+  [
+   "Подарки близким. Себе потом.",
+   "kgzm"
+  ]
+ ],
+ [
+  "На встрече коллега выдаёт твою идею за свою. Все в восторге. Твоя реакция?",
+  [
+   "«Как приятно слышать свою идею в таком исполнении»",
+   "mbuh"
+  ],
+  [
+   "Покажу первый набросок и расскажу, как появилась идея",
+   "gnwz"
+  ],
+  [
+   "Промолчу, а вечером раз двадцать прокручу разговор в голове",
+   "rosp"
+  ],
+  [
+   "Дождусь конца встречи и поговорю с человеком один на один",
+   "ekai"
+  ]
+ ],
+ [
+  "Ты проигрываешь восьмилетнему ребёнку в настолку.",
+  [
+   "Ребёнку пора узнать, что такое реванш.",
+   "zbhr"
+  ],
+  [
+   "Есть вопросы к трактовке правил.",
+   "nmws"
+  ],
+  [
+   "Поддаюсь ещё немного.",
+   "pkag"
+  ],
+  [
+   "Отлично, теперь можно заняться своими делами.",
+   "uioe"
+  ]
+ ],
+ [
+  "Как ты реагируешь на собственную неудачную фотографию?",
+  [
+   "Требую удалить. У меня есть репутация.",
+   "bzws"
+  ],
+  [
+   "Ставлю на аватарку.",
+   "ihau"
+  ],
+  [
+   "Сохраняю. Когда-нибудь пригодится для мема.",
+   "mnpg"
+  ],
+  [
+   "А меня вообще фотографировали?",
+   "eokr"
+  ]
+ ],
+ [
+  "«Я всё испортил», — пишет друг и пропадает. Что ты ему отправишь?",
+  [
+   "«Тебе нужен совет или просто выговориться?»",
+   "gokr"
+  ],
+  [
+   "«Я у подъезда. Выходи, пройдёмся»",
+   "apsh"
+  ],
+  [
+   "«Так, по порядку. Что конкретно случилось?»",
+   "wnze"
+  ],
+  [
+   "«Смотря что. У меня есть лопата»",
+   "uimb"
+  ]
+ ],
+ [
+  "За что тебя могли бы выгнать из реалити-шоу?",
+  [
+   "За попытку изменить правила шоу.",
+   "nmzk"
+  ],
+  [
+   "За организацию вечеринки без разрешения продюсеров.",
+   "abhp"
+  ],
+  [
+   "За то, что я всё время сижу в наушниках.",
+   "soew"
+  ],
+  [
+   "За слишком откровенные комментарии о других участниках.",
+   "iurg"
+  ]
+ ],
+ [
+  "Выбери своего тотемного персонажа.",
+  [
+   "Гарфилд",
+   "oues",
+   "garfield.svg"
+  ],
+  [
+   "Эль Вудс",
+   "gbzw",
+   "elle.svg"
+  ],
+  [
+   "Король Джулиан",
+   "hapi",
+   "julien.svg"
+  ],
+  [
+   "Сквидвард",
+   "rmnk",
+   "squidward.svg"
+  ]
+ ],
+ [
+  "Тебе показывают, как «правильно» делать то, что у тебя и так получается. Что дальше?",
+  [
+   "Проверю оба способа и сравню результат",
+   "zswg"
+  ],
+  [
+   "Поблагодарю и продолжу по-своему",
+   "neko"
+  ],
+  [
+   "Теперь даже не помню, куда девать руки",
+   "prha"
+  ],
+  [
+   "Попробую третий способ. Чисто из интереса",
+   "ibum"
+  ]
+ ],
+ [
+  "Друг отменил встречу, на которую ты уже собрался.",
+  [
+   "Как же прекрасно складывается этот день.",
+   "esou"
+  ],
+  [
+   "Нет, ну я же уже красиво оделся.",
+   "bizw"
+  ],
+  [
+   "Теперь буду думать, не во мне ли дело.",
+   "rpkm"
+  ],
+  [
+   "Так, кто ещё сегодня свободен?",
+   "ahgn"
+  ]
+ ],
+ [
+  "Твой идеальный рабочий график?",
+  [
+   "С понедельника по четверг. И то есть вопросы.",
+   "nuip"
+  ],
+  [
+   "Неважно, сколько работать. Важно, чтобы быть лучшим.",
+   "zbeh"
+  ],
+  [
+   "Всё по расписанию, обед тоже.",
+   "wskg"
+  ],
+  [
+   "Я работаю, когда приходит вдохновение. Иногда оно не приходит.",
+   "omar"
+  ]
+ ],
+ [
+  "Выбери своё идеальное воскресенье.",
+  [
+   "Никто меня не трогает",
+   "oeur",
+   "rest.svg"
+  ],
+  [
+   "Все мои любимые люди",
+   "pabk",
+   "friends.svg"
+  ],
+  [
+   "Маленькое приключение",
+   "hinm",
+   "adventure.svg"
+  ],
+  [
+   "Готовлюсь к новой неделе",
+   "wsgz",
+   "planning.svg"
+  ]
+ ],
+ [
+  "Какой комплимент тебе особенно приятно услышать?",
+  [
+   "«Как тебе вообще такое в голову пришло?»",
+   "minu"
+  ],
+  [
+   "«С тобой даже очередь в поликлинике была бы весёлой»",
+   "apbh"
+  ],
+  [
+   "«Я знаю, сколько сил тебе это стоило»",
+   "zser"
+  ],
+  [
+   "«С тобой я могу сказать всё как есть»",
+   "kgow"
+  ]
+ ],
+ [
+  "Последний мяч — и ты выигрываешь любительский турнир по теннису. Что попадает на видео?",
+  [
+   "Ракетка летит на корт, я бегу обнимать своих",
+   "barp"
+  ],
+  [
+   "Короткий кивок. Улыбку видно только на повторе",
+   "eson"
+  ],
+  [
+   "Даю интервью. Вместо микрофона у меня банан",
+   "uihm"
+  ],
+  [
+   "Я уже у сетки и говорю сопернику, какой мяч он круто вытащил",
+   "wkgz"
+  ]
+ ]
 ];
 
 // Ответы кодируются индексами 0–3. При равенстве выше число точных
 // попаданий, затем совпадения в порядке вопросов о ценностях и поведении.
-const order = [11,8,4,3,5,7,10,6,9,2,1,12];
+const order = [14,10,5,4,7,12,8,6,11,3,2,1,13,9,15];
 function score(path){
- if(!/^[0-3]{12}$/.test(path)) throw Error('Нужно ровно 12 ответов');
+ if(path.length!==questions.length||!/^[0-3]+$/.test(path)) throw Error('Нужно ровно '+questions.length+' ответов');
  const table=Object.fromEntries(Object.keys(players).map(id=>[id,{id,points:0,exact:0,priority:0}]));
  for(const no of order){
   const ids=questions[no-1][1+Number(path[no-1])][1];
@@ -280,7 +521,7 @@ function poster(id,cover=false,user="",handle="",layers=null,portrait=null){
    c.drawImage(mark,52,32,72,72*mark.height/mark.width);
   }
  }
- type(cover?'12 ВОПРОСОВ':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
+ type(cover?'15 ВОПРОСОВ':'МОЙ ТЕННИСНЫЙ ТИПАЖ',154,72,35,700,textColor,'bold',-.02);
  if(!cover){
   if(user){c.textAlign='right';type(user,1026,72,36,350,textColor,'bold',-.025);c.textAlign='left'}
   else type(num+' / 16',875,72,37,155,textColor,'bold',-.035,1);
@@ -466,7 +707,7 @@ function tick(){if(atLeast('6.1'))tg.HapticFeedback?.selectionChanged()}
 function showQuestion(direction=0){
  mode('quiz');
  const i=route.length,[title,...choices]=questions[i];
- $('.counter').textContent='Вопрос '+(i+1)+' из 12';
+ $('.counter').textContent='Вопрос '+(i+1)+' из '+questions.length;
  const progress=$('.progress');
  progress.innerHTML=questions.map((_,j)=>'<i class="'+(j<=i?'played':'')+'"></i>').join('');
  const hopper=document.createElement('span');
@@ -476,13 +717,15 @@ function showQuestion(direction=0){
  if(direction)hopper.classList.add(direction>0?'forward':'reverse');
  $('h2').textContent=title;
  const box=$('.answers');box.replaceChildren();
- for(const [j,[answer]] of choices.entries()){
+ box.classList.toggle('visual',choices.some(choice=>choice[2]));
+ for(const [j,[answer,weights,art]] of choices.entries()){
   const b=document.createElement('button');b.className='answer';
-  const letter=document.createElement('span');letter.textContent='АБВГ'[j];b.append(letter,answer);
+  const letter=document.createElement('span');letter.className='letter';letter.textContent='АБВГ'[j];
+  if(art){const img=document.createElement('img');img.src=({"rest.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNEOUM4RjYiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNDIiIHk9IjQ4IiB3aWR0aD0iOTQiIGhlaWdodD0iNzgiIHJ4PSIzIiBmaWxsPSIjRkZGNkQ2Ii8+PHBhdGggZD0iTTg5IDQ5djc3TTQyIDg3aDk0IiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMTExIiBjeT0iNzAiIHI9IjEzIiBmaWxsPSIjRkZDOTRBIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMzEgMTU2aDI2MXYzMUgzMXoiIGZpbGw9IiM3QjU3QzQiLz48cGF0aCBkPSJNNDQgMTQ1di0zMHEwLTE3IDE4LTE3aDM5cTIwIDAgMjAgMTd2MzAiIGZpbGw9IiNGN0U1RDQiLz48cGF0aCBkPSJNNDUgMTQ1cTI5LTIyIDYwLTEwIDMxIDggNzItMyA0OS0xMyAxMTAgMTN2MTlINDV6IiBmaWxsPSIjRDdGNDVBIi8+PHBhdGggZD0iTTM4IDE4N3YxMW0yNDgtMTF2MTEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0yMTAgMTMwaDMxdi0yMmgtMzF6bTMxLTE2cTE3LTQgMTQgOC0yIDctMTQgMyIgZmlsbD0iI0ZFRjFEOSIvPjxwYXRoIGQ9Ik0yMTkgMTAzcS03LTggMC0xNW0xMCAxNXE4LTggMC0xNSIgc3Ryb2tlPSIjNkYzM0IwIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTE2OCAxNDlxMjMgMyA1Mi02IiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==","garfield.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNENUMyRjMiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTU2IDE3MnExMDQgMjIgMjA4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZGMzNCMCIgc3Ryb2tlLXdpZHRoPSIyMCIvPjxwYXRoIGQ9Ik0xODYgMTU5cTQ5LTEgNjctMzZ0LTQtMzZxLTEyLTEtMTIgMjF0LTI3IDIxIiBmaWxsPSIjRjI4QzMyIi8+PHBhdGggZD0ibTI0NiAxMTggMTYgNm0tMjItMjEgMTcgMiIgZmlsbD0ibm9uZSIvPjxlbGxpcHNlIGN4PSIxNTMiIGN5PSIxNTAiIHJ4PSI3NyIgcnk9IjMxIiBmaWxsPSIjRjQ5QjM4Ii8+PHBhdGggZD0iTTk5IDEwMCA4NiA0M3EyMS0yIDQyIDIxIDI5LTggNTQgMCAyMy0yNiA0Ni0yMWwtOCA2MXE4IDQ4LTYxIDU1LTY5LTItNjAtNTl6IiBmaWxsPSIjRkZBMzQ0Ii8+PHBhdGggZD0ibTk4IDQ4IDE2IDI0LTE5IDR6bTExOSAwLTE4IDI1IDE4IDJ6IiBmaWxsPSIjRjdCMUFGIi8+PHBhdGggZD0ibTEzNyA2NSA3IDE1bTE2LTE3IDEgMTdtMTktMTUtNyAxNW0tNzUgMjEgMjAgOW0tMTcgNCAxNyA1bTk5LTE3LTIwIDltMTcgNC0xNyA1IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTE5IDkycTE3LTEyIDM2IDB2MjRoLTM2em00NCAwcTE4LTEyIDM4IDB2MjRoLTM4eiIgZmlsbD0iI0ZCRjNEQiIvPjxwYXRoIGQ9Ik0xMTkgMTAyaDM2bTggMGgzOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGVsbGlwc2UgY3g9IjE0MSIgY3k9IjExMCIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjMTkxNjIwIi8+PGVsbGlwc2UgY3g9IjE4MyIgY3k9IjExMCIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjMTkxNjIwIi8+PGVsbGlwc2UgY3g9IjE0NyIgY3k9IjEyNSIgcng9IjI0IiByeT0iMTciIGZpbGw9IiNGRkUzQTAiLz48ZWxsaXBzZSBjeD0iMTc1IiBjeT0iMTI1IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI0ZGRTNBMCIvPjxlbGxpcHNlIGN4PSIxNjEiIGN5PSIxMjEiIHJ4PSIxMSIgcnk9IjciIGZpbGw9IiNGNjg1QTgiLz48cGF0aCBkPSJNMTYxIDEyOHExIDE0IDI0IDZNODkgMTUxbDI2IDExbTgzLTExLTMxIDEzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTYxIDE3NmgxOTgiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=","adventure.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNDOEUzRUIiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjQ3IiBjeT0iNTUiIHI9IjI0IiBmaWxsPSIjRjZDRDUwIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJtOCAxNDQgNjktMTAwIDU1IDcyIDUyLTc3IDExNSAxMDZ2NTlIOHoiIGZpbGw9IiM4M0FGQzAiLz48cGF0aCBkPSJtNDkgODMgMjgtMzkgMjUgMzItMTQtNC0xMSAxMS05LTEwek0xNTkgNzVsMjUtMzYgMzcgMzQtMjAtNC0xNCAxMS0xMS0xM3oiIGZpbGw9IiNGN0Y1RTIiLz48cGF0aCBkPSJNMCAxNjZxODgtNjAgMTY4LTE3dDE1Mi0ydjYzSDB6IiBmaWxsPSIjNzg5RjZCIi8+PHBhdGggZD0iTTg5IDIxMHE0Ny01MSA5MS01MCAzNyAzIDQ3LTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkRBQTkiIHN0cm9rZS13aWR0aD0iMTgiLz48Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMDUiIHI9IjEyIiBmaWxsPSIjRTlBRTgyIi8+PHBhdGggZD0iTTEzNyA5OHExMS0xOCAyNSAweiIgZmlsbD0iIzZGMzNCMCIvPjxwYXRoIGQ9Ik0xNDEgMTE5cTI0LTkgMjYgMTZsLTMgMzNoLTI4eiIgZmlsbD0iI0UyRkMzQyIvPjxyZWN0IHg9IjEyNCIgeT0iMTIwIiB3aWR0aD0iMjEiIGhlaWdodD0iMzEiIHJ4PSI3IiBmaWxsPSIjRDM2RTM4Ii8+PHBhdGggZD0iTTE0NCAxNjZsLTExIDMwbTIzLTMwIDE4IDI5bS0zNi02My0xNCAyMW00MS0yMCAxOCAxNG02LTQtMiA1MyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTIwIDE3MGwxNS0zNiAxNSAzNnptMjYwLTEgMTUtNDAgMTUgNDB6IiBmaWxsPSIjM0I3MzU5Ii8+PC9nPjwvc3ZnPg==","elle.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNGNEM1REEiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTAzIiByPSI3NiIgZmlsbD0iI0ZCRThEOSIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTEwNSAxMThRODYgNjQgMTE3IDM5cTQzLTMwIDc5LTIgMzEgMTggMjAgNzlsLTIxIDQ5SDExM3oiIGZpbGw9IiNGNkQzNkEiLz48cGF0aCBkPSJNMTE5IDEyMHEtMzkgMTEtNTYgNDl2MzdoMTk0di0zN3EtMjUtMzctNjEtNDl6IiBmaWxsPSIjRjM0OEEzIi8+PHBhdGggZD0iTTE0MSAxMTd2MjFsMTkgMTggMTktMTh2LTIxIiBmaWxsPSIjRjRCNTk3Ii8+PHBhdGggZD0ibTExNiAxMjkgMjAtNyAyNCAzNC0yOCAxNS0yNC0xM3ptODggMC0yMC03LTI0IDM0IDI3IDE1IDIzLTEzeiIgZmlsbD0iI0Y5OEFDNyIvPjxwYXRoIGQ9Ik0xMjAgNTlxNDMgNiA3NiAwdjM5cS00IDM0LTM2IDM3LTMwLTItMzktMjl6IiBmaWxsPSIjRkZENEIyIi8+PHBhdGggZD0iTTExNCA4MXEtNC0zNiAxNi0zOCAyMi0xOCA0OCAwIDIxIDAgMjYgMzAtMzkgMi01OS0xOC0xMSAyMC0zMSAyNnoiIGZpbGw9IiNGNkQzNkEiLz48cGF0aCBkPSJNMTMzIDg5cTctNiAxNCAwbTI2IDBxNy02IDE0IDAiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTU0IDEwOHExMyAxMyAyNC0xIiBmaWxsPSIjRDk0RTc2Ii8+PHBhdGggZD0iTTE2MCA5MWwtNCAxMCA1IDEiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMjEiIGN5PSIxMTAiIHI9IjUiIGZpbGw9IiNGQkU1QTAiLz48Y2lyY2xlIGN4PSIxOTkiIGN5PSIxMTAiIHI9IjUiIGZpbGw9IiNGQkU1QTAiLz48cGF0aCBkPSJNMjIyIDE0M3EwLTI0IDE5LTI0dDIwIDI0IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz48cmVjdCB4PSIyMTYiIHk9IjE0MiIgd2lkdGg9IjUzIiBoZWlnaHQ9IjQzIiByeD0iNyIgZmlsbD0iI0Y2ODFDNCIvPjxwYXRoIGQ9Ik0yMzQgMTUwaDE3IiBmaWxsPSJub25lIiBzdHJva2U9IiNGQkU4RDkiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48L3N2Zz4=","planning.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNGM0RBQjAiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTM3IDMzaDI0NnYxNjFIMzd6IiBmaWxsPSIjQjhBMEREIi8+PHJlY3QgeD0iNjQiIHk9IjQ3IiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjEzMSIgcng9IjciIGZpbGw9IiNGRkY4RTkiLz48cGF0aCBkPSJNNjUgNzBoMTUzTTg5IDQ4djEzMSIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik03NCA0MHYxN20yNC0xN3YxN20yNC0xN3YxN20yNC0xN3YxN20yNC0xN3YxN20yNC0xN3YxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTEwNSA4OWg5Mm0tOTIgMjRoOTJtLTkyIDI0aDkybS05MiAyNGg5Mm0tNjktNzl2OTBtMjQtOTB2OTBtMjQtOTB2OTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0E3QThBMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTA1IiB5PSI5MCIgd2lkdGg9IjIxIiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0iI0UyRkMzQyIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0ibTEwOSAxMDAgNSA1IDktMTAiIGZpbGw9Im5vbmUiLz48cmVjdCB4PSIxNTMiIHk9IjExNCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiByeD0iMyIgZmlsbD0iI0UyRkMzQyIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0ibTE1NyAxMjUgNSA1IDktMTAiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJtMjM2IDg0IDE0IDUtMzAgODItMTMgNiAyLTE0eiIgZmlsbD0iIzZGMzNCMCIvPjxwYXRoIGQ9Ik0yMzkgNTNhMjIgMjIgMCAxIDAgMzcgMjQgMjIgMjIgMCAxIDAtMzctMjR6IiBmaWxsPSIjRkZGN0U0Ii8+PGNpcmNsZSBjeD0iMjU0IiBjeT0iNjYiIHI9IjE3IiBmaWxsPSIjODM1MjM4Ii8+PHBhdGggZD0iTTI3NSA2MHExNS05IDE2IDcgMCAxMC0xNSA3IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkY3RTQiIHN0cm9rZS13aWR0aD0iNiIvPjwvZz48L3N2Zz4=","julien.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNDOUU2QkYiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwNyAxNzdxNjgtMyA3Mi02MXQtMjItNDdxLTE3IDUtOSAyNHQtMTAgMzctMzkgMjEiIGZpbGw9IiNBRUIwQkMiLz48cGF0aCBkPSJtMjQ4IDEwMyAyOSAxMG0tNDMgMTYgMjggMTdtLTUzIDIgMTUgMjkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTUiLz48cGF0aCBkPSJNMTI1IDEyNnEtNDAgMjQtNDEgNzVoMTUwcTAtNTUtMzktNzV6IiBmaWxsPSIjQTZBQUIyIi8+PHBhdGggZD0iTTE0MiAxNDNxMTggMTcgMzYgMGwxNyA1N2gtNjh6IiBmaWxsPSIjRjRGMkRFIi8+PHBhdGggZD0iTTExMCA2N3EtMjAtMTktMzMtMi0xMyAxOCAxNiAzOGwyMC0xNXptMTAwIDBxMjAtMTkgMzMtMiAxMyAxOC0xNiAzOGwtMjAtMTV6IiBmaWxsPSIjRDZEMURBIi8+PHBhdGggZD0iTTEwNSA3NHE4LTMwIDU1LTI5IDQ3LTEgNTUgMjlsLTQgMzdxLTExIDM3LTUxIDQwLTQwLTMtNTEtNDB6IiBmaWxsPSIjQjVCQ0M2Ii8+PHBhdGggZD0iTTEyNCA5MXExMi0xOSAzNC00bDIgMjdxLTMxIDMtMzYtMjN6bTcyIDBxLTEyLTE5LTM0LTRsLTIgMjdxMzEgMyAzNi0yM3oiIGZpbGw9IiMyMjIzMkIiLz48ZWxsaXBzZSBjeD0iMTQzIiBjeT0iOTUiIHJ4PSIxMiIgcnk9IjE2IiBmaWxsPSIjRTJGQzNDIi8+PGVsbGlwc2UgY3g9IjE3NyIgY3k9Ijk1IiByeD0iMTIiIHJ5PSIxNiIgZmlsbD0iI0UyRkMzQyIvPjxjaXJjbGUgY3g9IjE0NSIgY3k9Ijk2IiByPSI1IiBmaWxsPSIjMTkxNjIwIi8+PGNpcmNsZSBjeD0iMTc1IiBjeT0iOTYiIHI9IjUiIGZpbGw9IiMxOTE2MjAiLz48cGF0aCBkPSJNMTQxIDExNHExOS0xOSAzOCAwbC0zIDE5cS0xNyAxNy0zNCAweiIgZmlsbD0iI0Y3RjFERSIvPjxwYXRoIGQ9Ik0xNTEgMTE0cTktOCAxOCAwbC05IDh6IiBmaWxsPSIjMTkxNjIwIi8+PHBhdGggZD0iTTE0NSAxMzBxMTUgOSAzMC0yIiBmaWxsPSJub25lIi8+PHBhdGggZD0ibTEwNiA2NS0xOS0zNCAzOCAxNS0yLTM0IDI3IDMxIDEwLTM3IDEyIDM3IDI2LTMxLTIgMzQgMzgtMTUtMjAgMzR6IiBmaWxsPSIjNUZBRTQyIi8+PHBhdGggZD0iTTEwNSA2NnE1NS0xNSAxMTAgMGwtMyAxMXEtNDktMTItMTA0IDB6IiBmaWxsPSIjRjdDNjRCIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iNjUiIHI9IjgiIGZpbGw9IiNFMkZDM0MiLz48L2c+PC9zdmc+","friends.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNGMUM5QUQiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTA2IiByPSI4NiIgZmlsbD0iI0ZGRUFDNSIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTU5IDE2NnEzLTQ1IDQ0LTQ1dDQyIDQ1IiBmaWxsPSIjNzY2MEI0Ii8+PHBhdGggZD0iTTExNCAxNTFxMC00MyA0Ni00M3Q0NiA0MyIgZmlsbD0iI0Q4RjYzRCIvPjxwYXRoIGQ9Ik0xNzcgMTY5cTItNDggNDMtNDh0NDIgNDgiIGZpbGw9IiNFRjc5NTEiLz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI5MCIgcj0iMzAiIGZpbGw9IiNCNjdGNUUiLz48cGF0aCBkPSJNNzQgODlxLTYtNDQgMzItMzcgMzEgMSAyNyAzMy0yMyAwLTMxLTE2LTkgMTItMjggMjAiIGZpbGw9IiMyQzIyMzMiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI4MCIgcj0iMzIiIGZpbGw9IiNGNUJBOEIiLz48cGF0aCBkPSJNMTI5IDc1cTAtMzEgMzAtMzMgMzMtMiAzNSAzMy0yNC02LTMzLTE3LTEzIDE2LTMyIDE3IiBmaWxsPSIjRDY5OTQ1Ii8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iOTAiIHI9IjMwIiBmaWxsPSIjRThBODc5Ii8+PHBhdGggZD0iTTE5MCA4MnEwLTMxIDMxLTMxIDMxIDMgMzAgMzFsLTEzLTYtNC0xNC0yMCAxN3oiIGZpbGw9IiMzOTI5MzYiLz48cGF0aCBkPSJNOTIgMTAxcTEwIDEwIDIwIDBtMzgtOXExMCAxMiAyMCAwbTQwIDlxMTAgMTAgMjAgMCIgZmlsbD0ibm9uZSIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxNjUiIHJ4PSIxMDIiIHJ5PSIyOSIgZmlsbD0iI0ZBRjBEOCIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxNjQiIHJ4PSIyNiIgcnk9IjEwIiBmaWxsPSIjRTJGQzNDIi8+PHBhdGggZD0iTTE0OSAxNTlsMTEtOCAxMiA4IiBmaWxsPSIjRDlBMTVCIi8+PHJlY3QgeD0iOTEiIHk9IjE0MyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI0YyNzk1NCIvPjxyZWN0IHg9IjIxMyIgeT0iMTQzIiB3aWR0aD0iMTkiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjN0U1OEI5Ii8+PHBhdGggZD0iTTg0IDE5MHYxNG0xNTItMTR2MTQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIvPjwvZz48L3N2Zz4=","squidward.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNCQ0RDRDgiLz48ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMSIgZmlsbD0iIzE3MTUxZCIgb3BhY2l0eT0iLjEyIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIxMCIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIHN0cm9rZT0iIzE5MTYyMCIgc3Ryb2tlLXdpZHRoPSIzLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTA1IiByPSI3OCIgZmlsbD0iI0U3RUZFNCIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTE0MCAxMjNxLTIgMjItMjggMjgtMjUgOC0yOSA1NWgxNTRxLTUtNDctMjktNTUtMjQtOC0yOC0yOHoiIGZpbGw9IiNBNTY3M0IiLz48cGF0aCBkPSJtMTQwIDE0MiAyMCAxOSAyMC0xOW0tMjAgMTl2NDEiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTI4IDQ0cTMyLTIwIDY0IDAgMjAgMTYgMTkgNDEtMSAyMS0xNiAzMy0xMiAxOC0zNSAyMi0yNC01LTM3LTIyLTE1LTE0LTE0LTM1IDAtMjQgMTktMzl6IiBmaWxsPSIjNzlCRUIxIi8+PHBhdGggZD0iTTE0NCA3NHEtMTctOC0yNCA2bDQgMjRoMjlWODJxLTEtNS05LTh6bTMyIDBxMTctOCAyNCA2bC00IDI0aC0yOVY4MnExLTUgOS04eiIgZmlsbD0iI0Y5RERBOSIvPjxwYXRoIGQ9Ik0xMjEgODZoMzJtMTQgMGgzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTM5IiB5PSI5MCIgd2lkdGg9IjciIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjOTYzODM4Ii8+PHJlY3QgeD0iMTc0IiB5PSI5MCIgd2lkdGg9IjciIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjOTYzODM4Ii8+PHBhdGggZD0iTTE2MCA5MHEtMjQgMjctMTYgNDUgNCAxMiAxNyAxMCAxNC0xIDE2LTEwIDUtMTctMTctNDV6IiBmaWxsPSIjNzlCRUIxIi8+PHBhdGggZD0iTTE0NCAxNTFxMTYtMTAgMzIgME0xMzYgNThsNyAzbTktNyA1IDNtMTQtMyA1IDMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNOTAgMTgzcTQxIDE2IDcwIDBtNzAgMHEtNDEgMTYtNzAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzlCRUIxIiBzdHJva2Utd2lkdGg9IjE1Ii8+PHBhdGggZD0iTTkwIDE4M3E0MSAxNiA3MCAwbTcwIDBxLTQxIDE2LTcwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48L3N2Zz4="})[art];img.alt='';img.decoding='async';img.draggable=false;const label=document.createElement('div');label.className='visual-label';label.append(letter,document.createTextNode(answer));b.append(img,label);}else b.append(letter,answer);
   b.onclick=async event=>{
    if(busy||step!=='quiz'||route.length!==i||event.detail>1)return;
    tick();route+=j;
-   if(route.length===12)await finish();
+   if(route.length===questions.length)await finish();
    else showQuestion(1);
   };
   box.append(b)
@@ -524,7 +767,7 @@ async function finish(){
   await $('#card').decode();revealCard(ink);mode('result');
   if(atLeast('6.1'))tg.HapticFeedback?.notificationOccurred('success');
  }catch(err){
-  route=route.slice(0,11);showQuestion();message('Не удалось создать карточку. Попробуй ещё раз.');
+  route=route.slice(0,questions.length-1);showQuestion();message('Не удалось создать карточку. Попробуй ещё раз.');
  }finally{busy=false}
 }
 function cardFile(r){return new File([r.file],r.filename,{type:'image/jpeg'})}
